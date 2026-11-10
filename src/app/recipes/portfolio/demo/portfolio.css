@@ -1,0 +1,20 @@
+/*
+ * The freelancer's portfolio: an expressive display face, sharper corners, one orange accent.
+ * `PortfolioTheme` puts the class and the font variable on <html>, so toasts, which render outside
+ * the page, take them too.
+ */
+html.portfolio-demo {
+	--radius: 0.25rem;
+	scroll-behavior: smooth;
+	scroll-padding-top: 4rem;
+}
+
+html.portfolio-demo .font-display {
+	font-family: var(--font-portfolio-display), var(--font-sans), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.portfolio-demo {
+		scroll-behavior: auto;
+	}
+}

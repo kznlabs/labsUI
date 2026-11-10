@@ -51,8 +51,8 @@ const demoPages = [
 	"electronics/demo/configure/aero-14",
 	"electronics/demo/cart",
 	"electronics/demo/prices",
-	"portfolio/demo/work/harbor-booking",
-	"portfolio/demo/work/grain",
+	"portfolio/demo/work/fjordline-checkout",
+	"portfolio/demo/work/stairwell-booking",
 	"admin-panel/demo#orders",
 	"admin-panel/demo#products",
 	"admin-panel/demo#customers",
@@ -215,17 +215,28 @@ test("the saas demo simulates an outage, writes the incident and prices the moni
 	await expect(page.getByText("Demo mode: no trial was started")).toBeVisible();
 });
 
-test("the portfolio demo filters projects and answers a message in demo mode", async ({ page }) => {
+test("the portfolio demo opens a project, follows the scroll and answers a message in demo mode", async ({
+	page,
+}) => {
 	await open(page, "recipes/portfolio/demo");
-	await page.getByRole("button", { name: /^Open source/ }).click();
-	await expect(page.getByText("1 project", { exact: true })).toBeVisible();
 
-	await page.getByLabel("Name").fill("Jane Doe");
+	await page.getByRole("link", { name: /A checkout that stops asking twice/ }).click();
+	await expect(page).toHaveURL(/\/portfolio\/demo\/work\/fjordline-checkout\/?$/);
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("A checkout");
+
+	await page
+		.getByRole("navigation", { name: "Breadcrumb" })
+		.getByRole("link", { name: "Projects" })
+		.click();
+	await expect(page).toHaveURL(/\/portfolio\/demo\/?#projects$/);
+
+	await page.getByLabel("Your name").fill("Jane Doe");
 	await page.getByLabel("Email").fill("jane@example.com");
-	await page.getByLabel("Message").fill("We need a booking flow for three ferry routes by spring.");
+	await page.getByLabel("Topic").selectOption({ label: "Design system" });
+	await page.getByRole("radio", { name: /€5,000 – €20,000/ }).check();
+	await page.getByLabel("Message").fill("We need a design system for three ferry apps by spring.");
 	await page.getByRole("button", { name: "Send message" }).click();
-	await expect(page.getByText("Thanks, Jane!")).toBeVisible();
-	await expect(page.getByText(/^Demo mode:/)).toBeVisible();
+	await expect(page.getByText("Demo mode: nothing was sent")).toBeVisible();
 });
 
 test("the docs demo switches the sample language, searches with the keyboard and pages with [ and ]", async ({
