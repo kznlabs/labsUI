@@ -12,6 +12,7 @@
 		".next/**",
 		"out/**",
 		"public/components/**",
+		"public/recipes/raw/**",
 		"playwright-report/**",
 		"test-results/**"
 	]

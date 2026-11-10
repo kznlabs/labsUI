@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Reveal } from "@/components/ui/reveal";
 import { bySlug, products } from "../../catalog";
 import { Footer } from "../../footer";
 import { Header } from "../../header";
@@ -40,9 +41,11 @@ export default async function ProductPage({ params }: Props) {
 
 			<div className="grid lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_32rem]">
 				<div className="flex flex-col gap-1">
-					{photos.map((photo) => (
-						<div
+					{photos.map((photo, index) => (
+						<Reveal
 							key={`${photo.src}${photo.pos}${photo.zoom}`}
+							delay={index * 0.1}
+							y={36}
 							className="mx-auto aspect-[3/4] w-full max-w-[34rem] overflow-hidden bg-muted lg:aspect-[4/5]"
 						>
 							<Photo
@@ -50,13 +53,15 @@ export default async function ProductPage({ params }: Props) {
 								alt={photo === photos[0] ? product.name : ""}
 								priority={photo === photos[0]}
 							/>
-						</div>
+						</Reveal>
 					))}
 				</div>
 
 				<div className="lg:py-10">
 					<div className="lg:sticky lg:top-36">
-						<ProductPanel product={product} />
+						<Reveal delay={0.1} y={28}>
+							<ProductPanel product={product} />
+						</Reveal>
 					</div>
 				</div>
 			</div>

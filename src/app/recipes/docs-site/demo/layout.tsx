@@ -28,7 +28,7 @@ const search: SearchEntry[] = pages.flatMap((page) => [
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
-		<DemoShell title="Documentation site">
+		<DemoShell title="Documentation site" id="docs-site">
 			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint script */}
 			<script dangerouslySetInnerHTML={{ __html: firstPaint }} />
 

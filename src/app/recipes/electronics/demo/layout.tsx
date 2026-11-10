@@ -5,7 +5,7 @@ import { StoreFooter, StoreHeader } from "./store-chrome";
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
-		<DemoShell title="Electronics store">
+		<DemoShell title="Electronics store" id="electronics">
 			<CartProvider>
 				<StoreHeader />
 

@@ -12,7 +12,7 @@ const firstPaint = `document.documentElement.classList.add("game-shop");document
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
-		<DemoShell title="Game item shop">
+		<DemoShell title="Game item shop" id="game-shop">
 			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint script */}
 			<script dangerouslySetInnerHTML={{ __html: firstPaint }} />
 

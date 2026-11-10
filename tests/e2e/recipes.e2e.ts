@@ -261,6 +261,27 @@ test("the docs demo switches the sample language, searches with the keyboard and
 	await expect(page).not.toHaveURL(/\/plugins\/cors\/?$/);
 });
 
+test("a demo with a built run switches between the polished build and the single prompt", async ({
+	page,
+}) => {
+	await open(page, "recipes/saas-landing/demo");
+
+	const single = page.getByRole("button", { name: "Single prompt" });
+
+	test.skip((await single.count()) === 0, "no run is built (bun run raw-runs)");
+
+	await single.click();
+
+	const frame = page.frameLocator("iframe[title$='as one prompt built it']");
+
+	await expect(frame.getByRole("heading", { level: 1 })).toBeVisible();
+	await expect(page.getByText(/one prompt, unedited/)).toBeAttached();
+
+	await page.getByRole("button", { name: "Polished" }).click();
+	await expect(page.locator("iframe")).toHaveCount(0);
+	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
 test("a card's Open demo opens the demo", async ({ page }) => {
 	const recipe = recipes.find((recipe) => recipe.demo);
 

@@ -6,6 +6,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Reveal } from "@/components/ui/reveal";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import type { Product } from "./catalog";
@@ -199,7 +200,9 @@ function Collection({ products, category }: { products: Product[]; category?: st
 					className={cn("grid grid-cols-2 gap-x-1 gap-y-8 pt-1", cols === "4" && "md:grid-cols-4")}
 				>
 					{shown.map((product, index) => (
-						<Tile key={product.slug} product={product} heading="h2" priority={index < 4} />
+						<Reveal key={product.slug} delay={(index % 4) * 0.06} y={28}>
+							<Tile product={product} heading="h2" priority={index < 4} />
+						</Reveal>
 					))}
 				</div>
 			)}

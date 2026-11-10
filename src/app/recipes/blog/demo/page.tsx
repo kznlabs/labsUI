@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/ui/reveal";
 import { AppLink } from "@/lib/link";
 import { demoPath, site } from "@/site/config";
 import {
@@ -38,9 +39,11 @@ export default function BlogDemo() {
 
 	return (
 		<main className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
-			<h1 className="display max-w-3xl text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
-				Security and engineering, from the people who carry the pager.
-			</h1>
+			<Reveal y={30}>
+				<h1 className="display max-w-3xl text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+					Security and engineering, from the people who carry the pager.
+				</h1>
+			</Reveal>
 
 			<div className="mt-14 grid gap-16 lg:grid-cols-[minmax(0,1fr)_21rem]">
 				<section id="long-reads" aria-labelledby="long-reads-title" className="scroll-mt-20">
@@ -57,42 +60,44 @@ export default function BlogDemo() {
 									key={post.slug}
 									className="border-t first:border-t-2 first:border-foreground/80"
 								>
-									<AppLink
-										href={blogHref(`/posts/${post.slug}`)}
-										className="group grid gap-x-8 gap-y-1 rounded-md py-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[6.75rem_minmax(0,1fr)]"
-									>
-										<time
-											dateTime={post.date}
-											className="pt-1.5 text-sm text-muted-foreground tabular-nums"
+									<Reveal delay={Math.min(i, 4) * 0.08} y={20}>
+										<AppLink
+											href={blogHref(`/posts/${post.slug}`)}
+											className="group grid gap-x-8 gap-y-1 rounded-md py-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[6.75rem_minmax(0,1fr)]"
 										>
-											{formatDate(post.date)}
-										</time>
-
-										<div>
-											<h3
-												className={
-													"display text-balance font-semibold leading-tight tracking-tight decoration-primary-ink decoration-2 underline-offset-4 group-hover:underline " +
-													(i === 0 ? "text-3xl sm:text-4xl" : "text-2xl")
-												}
+											<time
+												dateTime={post.date}
+												className="pt-1.5 text-sm text-muted-foreground tabular-nums"
 											>
-												{post.title}
-											</h3>
+												{formatDate(post.date)}
+											</time>
 
-											<p
-												className={
-													"mt-2 max-w-[62ch] text-pretty text-muted-foreground " +
-													(i === 0 ? "text-lg" : "")
-												}
-											>
-												{post.summary}
-											</p>
+											<div>
+												<h3
+													className={
+														"display text-balance font-semibold leading-tight tracking-tight decoration-primary-ink decoration-2 underline-offset-4 group-hover:underline " +
+														(i === 0 ? "text-3xl sm:text-4xl" : "text-2xl")
+													}
+												>
+													{post.title}
+												</h3>
 
-											<p className="mt-2 text-sm text-muted-foreground">
-												{author.name}, {readingMinutes(post)} min read
-												{post.series && ` · part ${post.series.part} of 3`}
-											</p>
-										</div>
-									</AppLink>
+												<p
+													className={
+														"mt-2 max-w-[62ch] text-pretty text-muted-foreground " +
+														(i === 0 ? "text-lg" : "")
+													}
+												>
+													{post.summary}
+												</p>
+
+												<p className="mt-2 text-sm text-muted-foreground">
+													{author.name}, {readingMinutes(post)} min read
+													{post.series && ` · part ${post.series.part} of 3`}
+												</p>
+											</div>
+										</AppLink>
+									</Reveal>
 								</li>
 							);
 						})}
@@ -109,27 +114,29 @@ export default function BlogDemo() {
 					</h2>
 
 					<ul className="mt-5">
-						{brief.map((item) => (
+						{brief.map((item, index) => (
 							<li
 								key={item.date + item.text.slice(0, 12)}
 								className="border-t py-3.5 first:border-t-2 first:border-foreground/80"
 							>
-								<div className="flex items-center gap-2 text-sm text-muted-foreground">
-									<time dateTime={item.date} className="tabular-nums">
-										{formatShort(item.date)}
-									</time>
+								<Reveal delay={Math.min(index, 5) * 0.06} y={16}>
+									<div className="flex items-center gap-2 text-sm text-muted-foreground">
+										<time dateTime={item.date} className="tabular-nums">
+											{formatShort(item.date)}
+										</time>
 
-									{item.severity && (
-										<Badge
-											variant={severity[item.severity].variant}
-											className={severity[item.severity].className}
-										>
-											{severity[item.severity].label}
-										</Badge>
-									)}
-								</div>
+										{item.severity && (
+											<Badge
+												variant={severity[item.severity].variant}
+												className={severity[item.severity].className}
+											>
+												{severity[item.severity].label}
+											</Badge>
+										)}
+									</div>
 
-								<p className="mt-1 text-sm leading-snug text-pretty">{item.text}</p>
+									<p className="mt-1 text-sm leading-snug text-pretty">{item.text}</p>
+								</Reveal>
 							</li>
 						))}
 					</ul>

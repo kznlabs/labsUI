@@ -4,6 +4,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Pager } from "@/components/ui/pager";
+import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/site/config";
 import { getProject, portfolioHref, portfolioPath, profile, projects } from "../../data";
 
@@ -63,22 +64,28 @@ export default async function ProjectPage({ params }: Props) {
 				]}
 			/>
 
-			<h1 className="mt-10 max-w-4xl font-display text-5xl leading-[0.95] font-extrabold tracking-tighter text-balance sm:text-7xl">
-				{project.title}
-			</h1>
+			<Reveal y={48}>
+				<h1 className="mt-10 max-w-4xl font-display text-5xl leading-[0.95] font-extrabold tracking-tighter text-balance sm:text-7xl">
+					{project.title}
+				</h1>
+			</Reveal>
 
-			<div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2">
-				<p className="font-display text-7xl leading-none font-extrabold tracking-tighter text-primary-ink tabular-nums sm:text-8xl">
-					{project.outcome.value}
-				</p>
+			<Reveal delay={0.12} y={32}>
+				<div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-2">
+					<p className="font-display text-7xl leading-none font-extrabold tracking-tighter text-primary-ink tabular-nums sm:text-8xl">
+						{project.outcome.value}
+					</p>
 
-				<p className="pb-1 text-lg text-muted-foreground">{project.outcome.label}</p>
-			</div>
+					<p className="pb-1 text-lg text-muted-foreground">{project.outcome.label}</p>
+				</div>
+			</Reveal>
 
-			<AspectRatio ratio={16 / 9} className="mt-12 overflow-hidden rounded-lg bg-muted">
-				{/* biome-ignore lint/performance/noImgElement: the static export has no image optimizer */}
-				<img src={project.photo} alt={project.photoAlt} />
-			</AspectRatio>
+			<Reveal delay={0.1} y={40}>
+				<AspectRatio ratio={16 / 9} className="mt-12 overflow-hidden rounded-lg bg-muted">
+					{/* biome-ignore lint/performance/noImgElement: the static export has no image optimizer */}
+					<img src={project.photo} alt={project.photoAlt} />
+				</AspectRatio>
+			</Reveal>
 
 			<div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
 				<div className="grid max-w-2xl gap-10">
@@ -93,25 +100,27 @@ export default async function ProjectPage({ params }: Props) {
 					))}
 				</div>
 
-				<aside>
-					<dl className="divide-y border-y">
-						{facts.map(([label, value]) => (
-							<div key={label} className="flex justify-between gap-4 py-3">
-								<dt className="text-muted-foreground">{label}</dt>
+				<Reveal delay={0.15}>
+					<aside>
+						<dl className="divide-y border-y">
+							{facts.map(([label, value]) => (
+								<div key={label} className="flex justify-between gap-4 py-3">
+									<dt className="text-muted-foreground">{label}</dt>
 
-								<dd className="text-right font-medium tabular-nums">{value}</dd>
-							</div>
-						))}
-					</dl>
+									<dd className="text-right font-medium tabular-nums">{value}</dd>
+								</div>
+							))}
+						</dl>
 
-					<ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
-						{project.tags.map((tag) => (
-							<li key={tag}>
-								<Badge variant="outline">{tag}</Badge>
-							</li>
-						))}
-					</ul>
-				</aside>
+						<ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tags">
+							{project.tags.map((tag) => (
+								<li key={tag}>
+									<Badge variant="outline">{tag}</Badge>
+								</li>
+							))}
+						</ul>
+					</aside>
+				</Reveal>
 			</div>
 
 			<Pager

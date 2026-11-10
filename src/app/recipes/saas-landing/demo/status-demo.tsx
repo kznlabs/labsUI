@@ -1,12 +1,13 @@
 "use client";
 
 import { CheckCircle2, Globe, Pause, Play, Siren, TriangleAlert } from "lucide-react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Chart } from "@/components/ui/chart";
 import { toast } from "@/components/ui/toast";
-import { cn } from "@/lib/utils";
+import { cn, spring } from "@/lib/utils";
 
 type Point = { t: string; ms: number };
 type Site = {
@@ -365,7 +366,13 @@ export function StatusDemo() {
 
 						<ol className="flex max-h-56 flex-col gap-3 overflow-y-auto pr-1" aria-live="polite">
 							{incidents.map((incident) => (
-								<li key={incident.id} className="text-sm">
+								<motion.li
+									key={incident.id}
+									initial={{ opacity: 0, y: -12 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={spring}
+									className="text-sm"
+								>
 									<p className="font-medium">
 										{incident.site}{" "}
 										<span className="font-normal text-muted-foreground text-xs">
@@ -391,7 +398,7 @@ export function StatusDemo() {
 											</li>
 										))}
 									</ul>
-								</li>
+								</motion.li>
 							))}
 						</ol>
 

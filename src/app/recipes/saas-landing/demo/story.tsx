@@ -1,5 +1,6 @@
 import { MessageSquareText } from "lucide-react";
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 const checks = [
@@ -22,13 +23,15 @@ function Row({
 }) {
 	return (
 		<article className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-			<div className={cn(flip && "md:order-2")}>
+			<Reveal className={cn(flip && "md:order-2")}>
 				<h3 className="font-display text-2xl leading-snug">{title}</h3>
 
 				<p className="mt-3 text-muted-foreground">{text}</p>
-			</div>
+			</Reveal>
 
-			<div className={cn(flip && "md:order-1")}>{children}</div>
+			<Reveal delay={0.12} y={40} className={cn(flip && "md:order-1")}>
+				{children}
+			</Reveal>
 		</article>
 	);
 }

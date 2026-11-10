@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -5,6 +7,8 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 import { demoPath, withBase } from "@/site/config";
 import { DemoLinks } from "@/site/demo-links";
+import { DemoBody, type RawRun, ViewLabel, ViewSwitch } from "@/site/demo-view";
+import rawRuns from "@/site/raw-runs.json";
 
 /** The docs page an item is on: `forms` for `input`, the item's own name for most. */
 export function pageOf(item: string, entries: { id: string; file: string }[]) {
@@ -74,11 +78,31 @@ export function OpenDemo({ id, group }: { id: string; group: "post" | "shot" }) 
 	);
 }
 
+/** The run's build and what it cost, when `bun run raw-runs` has put its static export in `public/`. */
+function rawRun(id: string): RawRun | undefined {
+	const stats = (rawRuns as Record<string, { costUsd: number; seconds: number }>)[id];
+
+	if (!stats || !existsSync(join(process.cwd(), "public/recipes/raw", id, "index.html"))) return;
+
+	return { src: withBase(`/recipes/raw/${id}/`), costUsd: stats.costUsd, seconds: stats.seconds };
+}
+
 /**
  * A demo page's only chrome: back to the recipes, the recipe's name and the theme. A `nav`, not a
  * `header`, so a demo's own site header stays the page's one banner.
  */
-export function DemoShell({ title, children }: { title: string; children: ReactNode }) {
+export function DemoShell({
+	title,
+	id,
+	children,
+}: {
+	title: string;
+	/** The recipe's id: with a built run in `public/recipes/raw/<id>/`, the bar gets a "Single prompt" switch. */
+	id?: string;
+	children: ReactNode;
+}) {
+	const run = id ? rawRun(id) : undefined;
+
 	return (
 		<>
 			<nav
@@ -99,14 +123,20 @@ export function DemoShell({ title, children }: { title: string; children: ReactN
 					<p className="min-w-0 flex-1 truncate font-medium text-sm">
 						{title}
 
-						<span className="hidden text-muted-foreground sm:inline"> · reference build</span>
+						<ViewLabel run={run} />
 					</p>
+
+					{run && <ViewSwitch />}
 
 					<ThemeToggle />
 				</div>
 			</nav>
 
-			<DemoLinks>{children}</DemoLinks>
+			<DemoLinks>
+				<DemoBody title={title} run={run}>
+					{children}
+				</DemoBody>
+			</DemoLinks>
 		</>
 	);
 }

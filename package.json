@@ -18,7 +18,8 @@
 		"e2e:build": "E2E=1 STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/labsUI bun run build",
 		"e2e": "playwright test -c tests/e2e",
 		"e2e:affected": "bun scripts/affected.ts",
-		"hero": "bun scripts/hero/index.ts"
+		"hero": "bun scripts/hero/index.ts",
+		"raw-runs": "bun scripts/raw-runs.ts"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",

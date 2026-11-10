@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Avatar } from "@/components/ui/avatar";
+import { Reveal } from "@/components/ui/reveal";
 import { AppLink } from "@/lib/link";
 import { authors, blogHref, formatDate, sortedPosts } from "../content";
 
@@ -13,9 +14,11 @@ export default function AboutPage() {
 		<main className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
 			<div className="grid gap-14 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-24">
 				<div>
-					<h1 className="display text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
-						Three people, one pager rota between them.
-					</h1>
+					<Reveal y={30}>
+						<h1 className="display text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+							Three people, one pager rota between them.
+						</h1>
+					</Reveal>
 
 					<p className="mt-5 text-pretty text-lg text-muted-foreground">
 						Lockfile is a small publication about security and engineering. We write long pieces
@@ -49,50 +52,52 @@ export default function AboutPage() {
 									id={author.slug}
 									className="scroll-mt-20 border-t py-8 first:border-t-2 first:border-foreground/80"
 								>
-									<div className="flex items-center gap-4">
-										<Avatar alt={author.name} size="lg" />
+									<Reveal delay={i * 0.1} y={24}>
+										<div className="flex items-center gap-4">
+											<Avatar alt={author.name} size="lg" />
 
-										<div>
-											<h3
-												className={
-													"display font-semibold tracking-tight " +
-													(i === 0 ? "text-3xl" : "text-2xl")
-												}
-											>
-												{author.name}
-											</h3>
+											<div>
+												<h3
+													className={
+														"display font-semibold tracking-tight " +
+														(i === 0 ? "text-3xl" : "text-2xl")
+													}
+												>
+													{author.name}
+												</h3>
 
-											<p className="text-muted-foreground">{author.role}</p>
+												<p className="text-muted-foreground">{author.role}</p>
+											</div>
 										</div>
-									</div>
 
-									<p className="mt-4 max-w-[62ch] text-pretty">{author.bio}</p>
+										<p className="mt-4 max-w-[62ch] text-pretty">{author.bio}</p>
 
-									<p className="mt-3 text-sm text-muted-foreground">
-										<span className="font-medium text-foreground">Writes about </span>
+										<p className="mt-3 text-sm text-muted-foreground">
+											<span className="font-medium text-foreground">Writes about </span>
 
-										{author.focus.toLowerCase()}
-									</p>
+											{author.focus.toLowerCase()}
+										</p>
 
-									<ul className="mt-4 space-y-1.5 text-sm">
-										{theirs.map((entry) => (
-											<li key={entry.slug} className="flex gap-3">
-												<time
-													dateTime={entry.date}
-													className="w-24 shrink-0 text-muted-foreground tabular-nums"
-												>
-													{formatDate(entry.date)}
-												</time>
+										<ul className="mt-4 space-y-1.5 text-sm">
+											{theirs.map((entry) => (
+												<li key={entry.slug} className="flex gap-3">
+													<time
+														dateTime={entry.date}
+														className="w-24 shrink-0 text-muted-foreground tabular-nums"
+													>
+														{formatDate(entry.date)}
+													</time>
 
-												<AppLink
-													href={blogHref(`/posts/${entry.slug}`)}
-													className="rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-												>
-													{entry.title}
-												</AppLink>
-											</li>
-										))}
-									</ul>
+													<AppLink
+														href={blogHref(`/posts/${entry.slug}`)}
+														className="rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+													>
+														{entry.title}
+													</AppLink>
+												</li>
+											))}
+										</ul>
+									</Reveal>
 								</li>
 							);
 						})}

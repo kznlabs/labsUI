@@ -17,7 +17,7 @@ const firstPaint = `document.documentElement.classList.add("shop-print");documen
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
-		<DemoShell title="Fashion store">
+		<DemoShell title="Fashion store" id="shop">
 			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint script */}
 			<script dangerouslySetInnerHTML={{ __html: firstPaint }} />
 

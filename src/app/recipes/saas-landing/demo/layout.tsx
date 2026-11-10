@@ -12,7 +12,7 @@ const firstPaint = `document.documentElement.setAttribute("data-accent","purple"
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
-		<DemoShell title="SaaS landing">
+		<DemoShell title="SaaS landing" id="saas-landing">
 			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint script */}
 			<script dangerouslySetInnerHTML={{ __html: firstPaint }} />
 

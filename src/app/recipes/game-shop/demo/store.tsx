@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
@@ -212,9 +213,11 @@ export function Store() {
 				aria-label="Server"
 			>
 				<div className="p-6 sm:p-8">
-					<h1 className="game-display text-[clamp(1.75rem,6vw,4.75rem)] break-words leading-none">
-						{SERVER_ADDRESS}
-					</h1>
+					<Reveal y={40}>
+						<h1 className="game-display text-[clamp(1.75rem,6vw,4.75rem)] break-words leading-none">
+							{SERVER_ADDRESS}
+						</h1>
+					</Reveal>
 
 					<p className="mt-3 max-w-md font-medium">
 						Java and Bedrock, one address. Buy below, then walk in with the nickname you typed.
@@ -336,13 +339,15 @@ export function Store() {
 										<p className="bg-card p-6">Nothing in this category for that mode yet.</p>
 									) : (
 										<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-											{visible(tab.id).map((product) => (
-												<ProductTile
+											{visible(tab.id).map((product, index) => (
+												<Reveal
 													key={product.id}
-													product={product}
-													period={period}
-													onAdd={add}
-												/>
+													delay={(index % 3) * 0.06}
+													y={28}
+													className="flex *:flex-1"
+												>
+													<ProductTile product={product} period={period} onAdd={add} />
+												</Reveal>
 											))}
 										</div>
 									))}
@@ -351,12 +356,18 @@ export function Store() {
 					</Tabs>
 
 					<div className="mt-10 grid gap-4">
-						<GoalBar raised={raised} />
+						<Reveal y={32}>
+							<GoalBar raised={raised} />
+						</Reveal>
 
 						<div className="grid gap-4 md:grid-cols-[5fr_6fr]">
-							<TopBuyers extra={extra} />
+							<Reveal y={28}>
+								<TopBuyers extra={extra} />
+							</Reveal>
 
-							<Feed items={feed} elapsed={elapsed} />
+							<Reveal delay={0.08} y={28}>
+								<Feed items={feed} elapsed={elapsed} />
+							</Reveal>
 						</div>
 					</div>
 				</main>

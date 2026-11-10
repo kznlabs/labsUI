@@ -1,0 +1,47 @@
+{
+	"saas-landing": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 0.67,
+		"seconds": 218
+	},
+	"docs-site": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 1.03,
+		"seconds": 315
+	},
+	"blog": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 1.05,
+		"seconds": 378
+	},
+	"portfolio": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 0.73,
+		"seconds": 218
+	},
+	"electronics": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 2.34,
+		"seconds": 902
+	},
+	"game-shop": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 0.93,
+		"seconds": 337
+	},
+	"shop": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 1.72,
+		"seconds": 639
+	},
+	"admin-panel": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 0.32,
+		"seconds": 98
+	},
+	"analytics": {
+		"model": "claude-sonnet-5-5",
+		"costUsd": 0.31,
+		"seconds": 94
+	}
+}

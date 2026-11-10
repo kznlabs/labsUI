@@ -28,3 +28,6 @@ src/site/snippets.formatted.json
 
 # README hero work files
 /.hero/
+
+# Static exports of the prompt runs (bun run raw-runs), ~55 MB; see TODO
+/public/recipes/raw/
