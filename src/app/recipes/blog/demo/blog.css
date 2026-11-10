@@ -1,0 +1,50 @@
+/*
+ * A security publication on warm paper, light first. `BlogTheme` puts the class and the serif
+ * variable on <html>, so toasts and drawers, which render outside the page, take them too.
+ * Only surfaces are retinted; text, status and accent tokens stay labsUI's.
+ */
+html.blog-journal {
+	--radius: 0.375rem;
+	--background: oklch(0.968 0.014 84);
+	--foreground: oklch(0.22 0.014 60);
+	--card: oklch(0.985 0.009 84);
+	--card-foreground: var(--foreground);
+	--popover: oklch(0.985 0.009 84);
+	--secondary: oklch(0.94 0.014 82);
+	--muted: oklch(0.94 0.013 82);
+	--muted-foreground: oklch(0.47 0.016 65);
+	--border: oklch(0.3 0.03 65 / 15%);
+	--input: oklch(0.3 0.03 65 / 22%);
+	scroll-behavior: smooth;
+	scroll-padding-top: 7rem;
+}
+
+html.blog-journal.dark {
+	--background: oklch(0.2 0.008 65);
+	--foreground: oklch(0.955 0.01 84);
+	--card: oklch(0.245 0.009 65);
+	--popover: oklch(0.265 0.009 65);
+	--secondary: oklch(0.3 0.009 65);
+	--muted: oklch(0.28 0.009 65);
+	--muted-foreground: oklch(0.73 0.012 75);
+	--border: oklch(1 0 0 / 12%);
+	--input: oklch(1 0 0 / 16%);
+}
+
+/* Headings inside a long read use the display face; Prose styles them at zero specificity. */
+html.blog-journal .article :is(h2, h3) {
+	font-family: var(--font-blog-display), Georgia, serif;
+	font-variation-settings: "opsz" 48;
+	font-weight: 600;
+}
+
+html.blog-journal .display {
+	font-family: var(--font-blog-display), Georgia, serif;
+	font-variation-settings: "opsz" 96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.blog-journal {
+		scroll-behavior: auto;
+	}
+}

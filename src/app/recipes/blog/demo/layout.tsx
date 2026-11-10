@@ -1,13 +1,31 @@
+import { Fraunces } from "next/font/google";
 import type { ReactNode } from "react";
 import { DemoShell } from "@/site/recipe-parts";
-import { BlogFooter, BlogHeader } from "./blog-chrome";
+import { BlogTheme } from "./blog-theme";
+import { BlogFooter, BlogHeader } from "./chrome";
+import "./blog.css";
+
+const display = Fraunces({
+	variable: "--font-blog-display",
+	subsets: ["latin"],
+	axes: ["opsz"],
+	display: "swap",
+});
+
+// Runs before the first paint, so the page never flashes the site's own accent.
+const firstPaint = `document.documentElement.setAttribute("data-accent","purple")`;
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
 	return (
 		<DemoShell title="Blog">
+			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint script */}
+			<script dangerouslySetInnerHTML={{ __html: firstPaint }} />
+
+			<BlogTheme fontClass={display.variable} />
+
 			<BlogHeader />
 
-			<main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">{children}</main>
+			{children}
 
 			<BlogFooter />
 		</DemoShell>

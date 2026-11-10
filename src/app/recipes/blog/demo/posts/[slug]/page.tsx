@@ -1,205 +1,189 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Fragment, type ReactNode } from "react";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Code } from "@/components/ui/code";
-import { Prose } from "@/components/ui/prose";
-import { Separator } from "@/components/ui/separator";
-import { highlightCode } from "@/lib/highlight";
-import { site as labs, withBase } from "@/site/config";
-import { Contents, CopyLink, ReadingProgress } from "../../post-parts";
-import { PostPager, PostTile } from "../../post-tile";
+import { Pager } from "@/components/ui/pager";
+import { TableOfContents } from "@/components/ui/table-of-contents";
+import { AppLink } from "@/lib/link";
+import { site } from "@/site/config";
 import {
-	type Block,
 	blogHref,
 	blogPath,
-	coverOf,
 	formatDate,
-	postBySlug,
+	getAuthor,
+	getPost,
+	neighbours,
 	posts,
-	site,
-} from "../../posts";
+	readingMinutes,
+	series,
+	seriesParts,
+} from "../../content";
+import { footnotes, PostBody } from "../../post-body";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-	return posts.map((post) => ({ slug: post.slug }));
+	return posts.map((entry) => ({ slug: entry.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const post = postBySlug((await params).slug);
+	const { slug } = await params;
+	const post = getPost(slug);
 
 	if (!post) return {};
 
-	const url = `${labs.url}${blogPath(`/posts/${post.slug}`)}`;
+	const url = `${site.url}${blogPath(`/posts/${post.slug}`)}`;
 
 	return {
 		title: `${post.title} · Blog demo`,
-		description: post.excerpt,
+		description: post.summary,
 		alternates: { canonical: url },
 		openGraph: {
 			url,
-			title: `${post.title} · Blog demo · ${labs.name}`,
-			description: post.excerpt,
+			title: `${post.title} · Blog demo · ${site.name}`,
+			description: post.summary,
 		},
 	};
 }
 
-/** `backticks` in sample text become inline code. */
-function inline(text: string): ReactNode {
-	// Odd parts sit between backticks; a part's position is its identity.
-	return text.split(/`([^`]+)`/).map((part, i) => {
-		const key = `${i}-${part}`;
-
-		return i % 2 ? <code key={key}>{part}</code> : <Fragment key={key}>{part}</Fragment>;
-	});
-}
-
-// Highlighted at build time, so the browser never loads Shiki.
-async function CodeBlock({ code, language }: { code: string; language: string }) {
-	const tokens = await highlightCode(code, language);
-
-	return <Code code={code} language={language} tokens={tokens ?? undefined} lineNumbers />;
-}
-
-function BlockView({ block }: { block: Block }) {
-	switch (block.type) {
-		case "p":
-			return <p>{inline(block.text)}</p>;
-		case "quote":
-			return (
-				<blockquote>
-					<p>{inline(block.text)}</p>
-				</blockquote>
-			);
-		case "list":
-			return (
-				<ul>
-					{block.items.map((item) => (
-						<li key={item}>{inline(item)}</li>
-					))}
-				</ul>
-			);
-		case "code":
-			return (
-				<div className="my-6">
-					<CodeBlock code={block.code} language={block.language} />
-				</div>
-			);
-	}
-}
-
 export default async function PostPage({ params }: Props) {
-	const post = postBySlug((await params).slug);
+	const { slug } = await params;
+	const post = getPost(slug);
 
 	if (!post) notFound();
 
-	const index = posts.indexOf(post);
-	const cover = coverOf(post.slug);
-	// Two more posts: shared topics first, then the newest.
-	const shares = (other: typeof post) => other.tags.some((tag) => post.tags.includes(tag));
-	const more = posts
-		.filter((other) => other !== post)
-		.toSorted((a, b) => Number(shares(b)) - Number(shares(a)))
-		.slice(0, 2);
+	const author = getAuthor(post.author);
+	const sections = post.body.flatMap((b) => (b.t === "h2" ? [{ id: b.id, label: b.text }] : []));
+	const notes = footnotes(post.body);
+	const { previous, next } = neighbours(post);
+	const parts = post.series ? seriesParts(post.series.slug) : [];
+	const seriesInfo = post.series ? series[post.series.slug as keyof typeof series] : null;
+
+	const toc = <TableOfContents items={sections} label="In this piece" />;
 
 	return (
-		<>
-			<ReadingProgress />
+		<main className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 xl:grid xl:grid-cols-[13rem_minmax(0,38rem)_15rem] xl:justify-center xl:gap-x-14">
+			<aside className="hidden xl:block">
+				<div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-1.5">{toc}</div>
+			</aside>
 
-			<Breadcrumb
-				className="mb-6"
-				items={[{ label: "Posts", href: blogHref() }, { label: post.title }]}
-			/>
+			<article className="mx-auto w-full max-w-[38rem] xl:mx-0">
+				<header>
+					<p className="text-sm text-muted-foreground">
+						<time dateTime={post.date}>{formatDate(post.date)}</time>
+						{" · "}
+						{readingMinutes(post)} min read
+					</p>
 
-			<header className="max-w-3xl">
-				<div className="flex flex-wrap gap-1.5">
-					{post.tags.map((tag) => (
-						<Badge key={tag} variant="secondary">
-							{tag}
-						</Badge>
-					))}
-				</div>
+					<h1 className="display mt-3 text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+						{post.title}
+					</h1>
 
-				<h1 className="mt-4 text-balance font-semibold text-3xl tracking-tight sm:text-4xl">
-					{post.title}
-				</h1>
+					<p className="mt-4 text-pretty text-xl leading-snug text-muted-foreground">
+						{post.summary}
+					</p>
 
-				<p className="mt-4 text-lg text-muted-foreground leading-relaxed">{post.excerpt}</p>
-
-				<div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-					<div className="flex items-center gap-3">
-						<Avatar src={withBase("/avatar-demo.svg")} alt={site.author.name} />
+					<div className="mt-6 flex items-center gap-3">
+						<Avatar alt={author.name} />
 
 						<div className="text-sm">
-							<p className="font-medium">{site.author.name}</p>
+							<AppLink
+								href={blogHref("/about")}
+								className="rounded-sm font-medium outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+							>
+								{author.name}
+							</AppLink>
 
-							<p className="text-muted-foreground">
-								<time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
-							</p>
+							<p className="text-muted-foreground">{author.role}</p>
 						</div>
 					</div>
+				</header>
 
-					<CopyLink />
+				{seriesInfo && post.series && (
+					<section aria-labelledby="series-title" className="mt-8 rounded-lg border bg-card p-5">
+						<h2 id="series-title" className="display text-xl font-semibold">
+							Part {post.series.part} of {parts.length}
+							<span className="font-normal text-muted-foreground">: {seriesInfo.title}</span>
+						</h2>
+
+						<ol className="mt-3 space-y-1 text-sm">
+							{parts.map((entry) => (
+								<li key={entry.slug} className="flex gap-2">
+									<span className="w-12 shrink-0 text-muted-foreground tabular-nums">
+										Part {entry.series?.part}
+									</span>
+
+									{entry.slug === post.slug ? (
+										<span aria-current="page" className="font-medium">
+											{entry.title}
+										</span>
+									) : (
+										<AppLink
+											href={blogHref(`/posts/${entry.slug}`)}
+											className="rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+										>
+											{entry.title}
+										</AppLink>
+									)}
+								</li>
+							))}
+						</ol>
+					</section>
+				)}
+
+				<details className="mt-8 rounded-lg border bg-card px-4 py-3 xl:hidden">
+					<summary className="cursor-pointer rounded-sm text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+						Sections in this piece ({sections.length})
+					</summary>
+
+					<div className="mt-3">{toc}</div>
+				</details>
+
+				<div className="mt-10">
+					<PostBody body={post.body} />
 				</div>
-			</header>
 
-			{cover && (
-				<AspectRatio ratio={21 / 9} className="mt-8 overflow-hidden rounded-2xl bg-muted">
-					{/* biome-ignore lint/performance/noImgElement: the static export has no image optimizer */}
-					<img src={cover.src} alt={cover.alt} width={960} height={540} className="object-cover" />
-				</AspectRatio>
-			)}
+				{notes.length > 0 && (
+					<section aria-labelledby="notes-title" className="mt-12 border-t pt-6 xl:hidden">
+						<h2 id="notes-title" className="display text-xl font-semibold">
+							Notes
+						</h2>
 
-			<div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem]">
-				<div className="min-w-0 lg:order-2">
-					<Contents
-						items={post.sections.map(({ id, title, level }) => ({ id, label: title, level }))}
-					/>
-				</div>
+						<ol className="mt-3 space-y-3 text-sm text-muted-foreground">
+							{notes.map((note, i) => (
+								<li key={note} id={`endnote-${i + 1}`} className="flex gap-3 scroll-mt-24">
+									<span className="display w-4 shrink-0 font-semibold text-primary-ink">
+										{i + 1}
+									</span>
 
-				<Prose as="article" className="min-w-0 max-w-3xl lg:order-1">
-					{post.sections.map((section) => {
-						const Heading = section.level === 3 ? "h3" : "h2";
+									<span>
+										{note}{" "}
+										<a
+											href={`#ref-${i + 1}`}
+											aria-label={`Back to note ${i + 1} in the text`}
+											className="rounded-sm text-primary-ink underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+										>
+											↩
+										</a>
+									</span>
+								</li>
+							))}
+						</ol>
+					</section>
+				)}
 
-						return (
-							<section key={section.id}>
-								<Heading id={section.id} className="scroll-mt-32">
-									{section.title}
-								</Heading>
-
-								{section.blocks.map((block, i) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: sample blocks never reorder
-									<BlockView key={i} block={block} />
-								))}
-							</section>
-						);
-					})}
-				</Prose>
-			</div>
-
-			<Separator className="my-12" />
-
-			<PostPager newer={posts[index - 1]} older={posts[index + 1]} />
-
-			<section aria-labelledby="more-heading" className="mt-14">
-				<h2 id="more-heading" className="font-semibold text-xl tracking-tight">
-					Keep reading
-				</h2>
-
-				<ul className="mt-6 grid gap-5 sm:grid-cols-2">
-					{more.map(({ sections: _sections, ...summary }) => (
-						<li key={summary.slug}>
-							<PostTile post={summary} />
-						</li>
-					))}
-				</ul>
-			</section>
-		</>
+				<Pager
+					className="mt-14"
+					label={post.series ? "More in this series" : "More long reads"}
+					previous={
+						previous && { title: previous.title, href: blogHref(`/posts/${previous.slug}`) }
+					}
+					next={next && { title: next.title, href: blogHref(`/posts/${next.slug}`) }}
+					previousLabel={post.series ? "Previous part" : "Earlier"}
+					nextLabel={post.series ? "Next part" : "Later"}
+				/>
+			</article>
+		</main>
 	);
 }

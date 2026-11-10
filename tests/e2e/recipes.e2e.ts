@@ -38,7 +38,7 @@ for (const recipe of recipes) {
 
 // A demo's pages past its first, swept like it.
 const demoPages = [
-	"blog/demo/posts/typescript-narrowing",
+	"blog/demo/posts/what-a-lockfile-promises",
 	"blog/demo/about",
 	"docs-site/demo/create-client",
 	"docs-site/demo/interceptors",
@@ -256,13 +256,13 @@ test("a demo's block links route on the client, without a page load", async ({ p
 	await open(page, "recipes/blog/demo");
 	await page.evaluate(() => Object.assign(window, { stayed: true }));
 
-	await page.locator("[data-post-link]").first().click();
+	await page.getByRole("region", { name: "Long reads" }).getByRole("link").first().click();
 	await expect(page).toHaveURL(/\/blog\/demo\/posts\/[^/]+\/?$/);
 
-	await page.getByRole("navigation", { name: "More posts" }).getByRole("link").first().click();
+	await page.getByRole("navigation", { name: /^More/ }).getByRole("link").first().click();
 	await expect(page).toHaveURL(/\/blog\/demo\/posts\/[^/]+\/?$/);
 
-	await page.getByRole("contentinfo").getByRole("link", { name: "About" }).click();
+	await page.getByRole("contentinfo").getByRole("link", { name: "The authors" }).click();
 	await expect(page).toHaveURL(/\/blog\/demo\/about\/?$/);
 	expect(await page.evaluate(() => "stayed" in window)).toBe(true);
 });

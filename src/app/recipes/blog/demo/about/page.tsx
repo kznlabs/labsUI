@@ -1,100 +1,104 @@
-import { BookOpen, Briefcase, Mic, PenLine, Rocket } from "lucide-react";
 import type { Metadata } from "next";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar } from "@/components/ui/avatar";
-import { Prose } from "@/components/ui/prose";
-import { Timeline, TimelineItem } from "@/components/ui/timeline";
-import { site as labs, withBase } from "@/site/config";
-import { BlogNewsletter } from "../blog-chrome";
-import { blogPath, coverOf, posts, site } from "../posts";
-
-const url = `${labs.url}${blogPath("/about")}`;
+import { AppLink } from "@/lib/link";
+import { authors, blogHref, formatDate, sortedPosts } from "../content";
 
 export const metadata: Metadata = {
 	title: "About · Blog demo",
-	description: site.author.bio,
-	alternates: { canonical: url },
-	openGraph: { url, title: `About · Blog demo · ${labs.name}`, description: site.author.bio },
+	description: "Who writes Lockfile, and how we handle mistakes.",
 };
 
 export default function AboutPage() {
-	const cover = coverOf("about");
-
 	return (
-		<div className="mx-auto max-w-3xl">
-			<header className="flex items-center gap-4">
-				<Avatar src={withBase("/avatar-demo.svg")} alt={site.author.name} size="lg" />
-
+		<main className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+			<div className="grid gap-14 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-24">
 				<div>
-					<h1 className="font-semibold text-3xl tracking-tight">{site.author.name}</h1>
+					<h1 className="display text-balance text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+						Three people, one pager rota between them.
+					</h1>
 
-					<p className="text-muted-foreground">{site.author.role}</p>
+					<p className="mt-5 text-pretty text-lg text-muted-foreground">
+						Lockfile is a small publication about security and engineering. We write long pieces
+						when we have worked something out, and short items when something is on fire. We would
+						rather be late and right.
+					</p>
+
+					<section id="corrections" className="mt-10 scroll-mt-20 border-t pt-6">
+						<h2 className="display text-xl font-semibold">When we get it wrong</h2>
+
+						<p className="mt-2 text-pretty text-muted-foreground">
+							Corrections go at the top of the piece with the date, not into a quiet edit. Amara
+							reads everything that arrives at the corrections address and replies to all of it,
+							including the rude ones.
+						</p>
+					</section>
 				</div>
-			</header>
 
-			{cover && (
-				<AspectRatio ratio={21 / 9} className="mt-8 overflow-hidden rounded-2xl bg-muted">
-					{/* biome-ignore lint/performance/noImgElement: the static export has no image optimizer */}
-					<img src={cover.src} alt={cover.alt} width={960} height={540} className="object-cover" />
-				</AspectRatio>
-			)}
+				<section aria-labelledby="authors-title">
+					<h2 id="authors-title" className="display text-2xl font-semibold">
+						The authors
+					</h2>
 
-			<Prose className="mt-8">
-				<p>{site.author.bio}</p>
+					<ul className="mt-5">
+						{authors.map((author, i) => {
+							const theirs = sortedPosts.filter((entry) => entry.author === author.slug);
 
-				<p>
-					{site.name} is where I collect notes on TypeScript, React, servers, tooling and working in
-					teams. Posts are written for working developers: short on theory, long on examples you can
-					paste into a project and adapt. There are {posts.length} so far.
-				</p>
+							return (
+								<li
+									key={author.slug}
+									id={author.slug}
+									className="scroll-mt-20 border-t py-8 first:border-t-2 first:border-foreground/80"
+								>
+									<div className="flex items-center gap-4">
+										<Avatar alt={author.name} size="lg" />
 
-				<h2>What I write about</h2>
+										<div>
+											<h3
+												className={
+													"display font-semibold tracking-tight " +
+													(i === 0 ? "text-3xl" : "text-2xl")
+												}
+											>
+												{author.name}
+											</h3>
 
-				<ul>
-					<li>Type-safe patterns that stay readable</li>
+											<p className="text-muted-foreground">{author.role}</p>
+										</div>
+									</div>
 
-					<li>Rendering and caching on the server and in the browser</li>
+									<p className="mt-4 max-w-[62ch] text-pretty">{author.bio}</p>
 
-					<li>Small tools that save a team a few minutes every day</li>
-				</ul>
+									<p className="mt-3 text-sm text-muted-foreground">
+										<span className="font-medium text-foreground">Writes about </span>
 
-				<h2>Get in touch</h2>
+										{author.focus.toLowerCase()}
+									</p>
 
-				<p>
-					Spotted a mistake or have a question about a post? Write to{" "}
-					<a href="mailto:hello@example.com">hello@example.com</a>.
-				</p>
-			</Prose>
+									<ul className="mt-4 space-y-1.5 text-sm">
+										{theirs.map((entry) => (
+											<li key={entry.slug} className="flex gap-3">
+												<time
+													dateTime={entry.date}
+													className="w-24 shrink-0 text-muted-foreground tabular-nums"
+												>
+													{formatDate(entry.date)}
+												</time>
 
-			<section aria-labelledby="journey-heading" className="mt-12">
-				<h2 id="journey-heading" className="font-semibold text-xl tracking-tight">
-					Along the way
-				</h2>
-
-				<Timeline className="mt-6">
-					<TimelineItem icon={<PenLine />} variant="active" time="2026" title="Started Field Notes">
-						Began writing up the things I kept explaining in code review.
-					</TimelineItem>
-
-					<TimelineItem icon={<Mic />} time="2025" title="First conference talk">
-						Twenty minutes on database migrations that don't wake anyone up.
-					</TimelineItem>
-
-					<TimelineItem icon={<Briefcase />} time="2022 – now" title="Platform team">
-						Build tooling and shared UI for a dozen product teams.
-					</TimelineItem>
-
-					<TimelineItem icon={<Rocket />} time="2019" title="Joined a four-person startup">
-						Shipped the first version of a booking app, then rewrote half of it.
-					</TimelineItem>
-
-					<TimelineItem icon={<BookOpen />} time="2017" title="First production React app">
-						A booking flow for a small marina, still running today.
-					</TimelineItem>
-				</Timeline>
-			</section>
-
-			<BlogNewsletter className="mt-16" />
-		</div>
+												<AppLink
+													href={blogHref(`/posts/${entry.slug}`)}
+													className="rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+												>
+													{entry.title}
+												</AppLink>
+											</li>
+										))}
+									</ul>
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+			</div>
+		</main>
 	);
 }
