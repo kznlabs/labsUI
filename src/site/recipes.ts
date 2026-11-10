@@ -287,7 +287,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 		description:
 			"A store in euros for people who compare specs: prices shown against their 30-day low, a filtered category page, a compare drawer, a delivery promise and a step-by-step configure page.",
 		prompt:
-			'Using labsUI, build an electronics store selling in EUR, all text in English, for people who compare specs before they buy. A wide search bar with a category picker leads the header. Every price is honest: each product shows a small price history chart and its lowest price of the last 30 days, and a discount is only shown against that. The category page has a filter column (brand checkboxes with counts, a price range slider, in stock only) and products as rows with three key specs, rating, price, monthly instalments and add to cart; a compare checkbox collects up to four products into a side-by-side table that can show only the differences. Delivery is a promise with a time: "order in the next 2 h 14 min, arrives tomorrow". One laptop has a configure page that asks one question per step (size, chip, memory, storage) with the price and delivery date updating in a sticky summary. Light first, tight spacing, real CC0 photos downloaded into `public/`, no brands or logos, sample data, no real payments. Pick one accent preset that fits, not the default blue. Avoid a small label above every heading, a centered hero with two equal buttons, three equal feature cards and round numbers like 10,000+.',
+			'Using labsUI, build an electronics store selling in EUR, all text in English, for people who compare specs before they buy. A wide search bar with a category picker leads the header. Every price is honest: each product shows its lowest price of the last 30 days as one plain line, with no price history chart, and a discount is only shown against that. The category page has a filter column (brand checkboxes with counts, a price range slider, in stock only) and products as rows with three key specs, rating, price, monthly instalments and add to cart; a compare checkbox collects up to four products into a side-by-side table that can show only the differences. Delivery is a promise with a time: "order in the next 2 h 14 min, arrives tomorrow". One laptop has a configure page that asks one question per step (size, chip, memory, storage) with the price and delivery date updating in a sticky summary. Light first, tight spacing, real CC0 photos downloaded into `public/`, no brands or logos, sample data, no real payments. Pick one accent preset that fits, not the default blue. Avoid a small label above every heading, a centered hero with two equal buttons, three equal feature cards and round numbers like 10,000+.',
 		items: [
 			"alert",
 			"aspect-ratio",
@@ -295,7 +295,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 			"breadcrumb",
 			"button",
 			"cart",
-			"chart",
 			"checkbox",
 			"comparison-table",
 			"confirm",

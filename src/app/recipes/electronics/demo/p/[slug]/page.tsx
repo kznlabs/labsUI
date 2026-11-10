@@ -2,20 +2,10 @@ import { Check, Minus, SlidersHorizontal } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { Chart } from "@/components/ui/chart";
 import { Rating } from "@/components/ui/rating";
 import { AppLink } from "@/lib/link";
 import { AddToCart } from "../../add-to-cart";
-import {
-	bySlug,
-	categories,
-	euro,
-	historyRows,
-	lowest30,
-	price,
-	products,
-	storeHref,
-} from "../../catalog";
+import { bySlug, categories, price, products, storeHref } from "../../catalog";
 import { Delivery } from "../../delivery";
 import { Instalments, PriceBlock } from "../../price";
 
@@ -80,31 +70,17 @@ export default async function ProductPage({ params }: Props) {
 					</div>
 
 					<div className="space-y-2 rounded-xl border p-3">
-						<PriceBlock product={product} size="lg" chart={false} />
+						<PriceBlock product={product} size="lg" />
 
 						<Instalments amount={price(product)} />
 
-						<figure className="pt-1">
-							<Chart
-								type="line"
-								height={150}
-								label={`Price of ${product.name} over the last 30 days`}
-								data={historyRows(product)}
-								index="day"
-								series={[{ key: "price", label: "Price" }]}
-								format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
-								locale="en-IE"
-							/>
-
-							<figcaption className="mt-1 text-xs text-muted-foreground">
-								Last 30 days. Lowest:{" "}
-								<span className="font-medium text-foreground tabular-nums">
-									{euro(lowest30(product))}
-								</span>
-								. A reduction is shown only when today’s price is under the lowest price of the 29
-								days before.
-							</figcaption>
-						</figure>
+						<p className="text-muted-foreground text-xs">
+							A reduction is shown only when today’s price is under the lowest price of the 29 days
+							before.{" "}
+							<AppLink href={storeHref("/prices")} className="underline underline-offset-2">
+								How we show discounts
+							</AppLink>
+						</p>
 
 						{product.stock > 0 ? (
 							<Delivery />

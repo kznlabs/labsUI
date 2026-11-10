@@ -8,8 +8,8 @@ export default function Prices() {
 			<h1 className="text-2xl font-semibold tracking-tight">How we show discounts</h1>
 
 			<p>
-				Every product shows a chart of its daily price for the last 30 days and the lowest price in
-				that window.
+				Every product shows the lowest price it had in the last 30 days, as a single line under the
+				price. We don’t publish a full price history.
 			</p>
 
 			<p>

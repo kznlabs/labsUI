@@ -681,14 +681,6 @@ export const brandsIn = (list: Product[]) => {
 	return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 };
 
-/** Last 30 days as chart rows, labelled relative to today (no clock needed at build). */
-export function historyRows(product: Product) {
-	return product.history.map((value, day) => ({
-		day: day === 29 ? "Today" : `${29 - day} d ago`,
-		price: value,
-	}));
-}
-
 export const credits = [
 	{ file: "laptop-keys", description: "Laptop keyboard, close-up" },
 	{ file: "phone-hands", description: "Hands holding a phone" },

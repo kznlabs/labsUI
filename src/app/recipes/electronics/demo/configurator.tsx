@@ -8,7 +8,7 @@ import { toast } from "@/components/ui/toast";
 import { useCart } from "./cart";
 import { euro, lowest30, type Product, price, storePath } from "./catalog";
 import { Delivery } from "./delivery";
-import { Instalments, Sparkline } from "./price";
+import { Instalments } from "./price";
 
 type OptionList = [Opt, ...Opt[]];
 
@@ -168,17 +168,13 @@ export function Configurator({ product }: { product: Product }) {
 
 				<Delivery extraDays={lead} />
 
-				<div className="flex items-center gap-2 border-t pt-2">
-					<Sparkline data={product.history} />
-
-					<p className="text-xs leading-snug text-muted-foreground">
-						Base model (14.2 in, 16 GB, 512 GB), lowest in the last 30 days:{" "}
-						<span className="font-medium text-foreground tabular-nums">
-							{euro(lowest30(product))}
-						</span>
-						. Upgrades are priced separately, so no discount is shown on a configuration.
-					</p>
-				</div>
+				<p className="border-t pt-2 text-xs leading-snug text-muted-foreground">
+					Base model (14.2 in, 16 GB, 512 GB), lowest price in the last 30 days:{" "}
+					<span className="font-medium text-foreground tabular-nums">
+						{euro(lowest30(product))}
+					</span>
+					. Upgrades are priced separately, so no discount is shown on a configuration.
+				</p>
 			</aside>
 		</div>
 	);
