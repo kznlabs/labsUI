@@ -187,7 +187,7 @@ test("the analytics demo regroups by month for a year, exports it and filters pr
 	await expect(page.getByText("Guji Natural")).toHaveCount(0);
 });
 
-test("the saas demo finds a plan by monitors, starts a trial and compares plans", async ({
+test("the saas demo simulates an outage, writes the incident and prices the monitors", async ({
 	page,
 }) => {
 	await open(page, "recipes/saas-landing/demo");
@@ -197,24 +197,22 @@ test("the saas demo finds a plan by monitors, starts a trial and compares plans"
 		"true",
 	);
 
-	await page.getByRole("slider", { name: "How many monitors do you need?" }).fill("80");
-	await expect(page.getByText(/^Business fits 80 monitors: €792 a year/)).toBeVisible();
+	await page.getByRole("button", { name: "Simulate an outage" }).click();
+	await expect(page.getByRole("status")).toContainText("Major outage");
+	await expect(page.getByText("Investigating.").first()).toBeVisible();
+	await expect(page.getByText(/3 of 3 checks timed out/)).toBeVisible();
 
-	await page.getByRole("button", { name: "Monthly" }).click();
-	await expect(page.getByText(/^Business fits 80 monitors: €79 a month/)).toBeVisible();
+	await page.getByRole("button", { name: "Bring it back" }).click();
+	await expect(page.getByRole("status")).toContainText("All client sites are running");
 
-	await page.getByRole("button", { name: "Start 14-day trial" }).last().click();
+	await page.getByRole("slider", { name: "Number of monitors" }).fill("80");
+	await expect(page.getByText("€192.00").first()).toBeVisible();
 
-	const dialog = page.getByRole("dialog", { name: "Try Business for 14 days" });
+	await page.getByRole("button", { name: "Yearly", exact: true }).click();
+	await expect(page.getByText("€1,920.00").first()).toBeVisible();
 
-	await dialog.getByLabel("Work email").fill("maren@company.com");
-	await dialog.getByLabel("Workspace name").fill("Harbourline");
-	await dialog.getByRole("button", { name: "Start trial" }).click();
-	await expect(page.getByText("Demo mode: Harbourline wasn't created")).toBeVisible();
-	await expect(dialog).toHaveCount(0);
-
-	await page.getByRole("button", { name: "Compare every feature" }).click();
-	await expect(page.getByRole("table", { name: "Plans compared" })).toBeVisible();
+	await page.getByRole("button", { name: "Try it free for 14 days" }).click();
+	await expect(page.getByText("Demo mode: no trial was started")).toBeVisible();
 });
 
 test("the portfolio demo filters projects and answers a message in demo mode", async ({ page }) => {

@@ -1,0 +1,19 @@
+/*
+ * The uptime-monitor landing: a serif display face for headings and figures. `SaasTheme` puts the
+ * class and the font variable on <html>, so toasts, which render outside the page, take them too.
+ */
+html.saas-landing .font-display {
+	font-family: var(--font-saas-display), ui-serif, Georgia, serif;
+	font-weight: 500;
+}
+
+html.saas-landing {
+	scroll-behavior: smooth;
+	scroll-padding-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.saas-landing {
+		scroll-behavior: auto;
+	}
+}
