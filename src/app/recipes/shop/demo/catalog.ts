@@ -64,7 +64,7 @@ export const products: Product[] = [
 			"A cropped zip jacket in soft suede that darkens and relaxes with wear. Sits at the hip, narrow through the sleeve.",
 		photos: [
 			{ src: photoSrc("QQHFI13JZG"), pos: "4% 80%" },
-			{ src: photoSrc("QQHFI13JZG"), pos: "2% 100%", zoom: 2 },
+			{ src: photoSrc("QQHFI13JZG"), pos: "2% 100%", zoom: 1.15 },
 		],
 		goesWith: ["oat-cable-knit", "indigo-jeans", "felt-hat"],
 	},
@@ -103,7 +103,7 @@ export const products: Product[] = [
 			"A relaxed popover with a deep V, patch pockets and a washed finish. It creases the way linen should.",
 		photos: [
 			{ src: photoSrc("BD2F94946C"), pos: "50% 30%" },
-			{ src: photoSrc("BD2F94946C"), pos: "50% 20%", zoom: 1.9 },
+			{ src: photoSrc("BD2F94946C"), pos: "50% 20%", zoom: 1.15 },
 		],
 		goesWith: ["indigo-jeans", "felt-hat", "canvas-sneakers"],
 	},
@@ -122,7 +122,7 @@ export const products: Product[] = [
 		description: "The same cut as the striped shirt in a dyed rose, with a rolled cuff.",
 		photos: [
 			{ src: photoSrc("BD2F94946C"), pos: "88% 40%" },
-			{ src: photoSrc("BD2F94946C"), pos: "80% 35%", zoom: 2 },
+			{ src: photoSrc("BD2F94946C"), pos: "80% 35%", zoom: 1.15 },
 		],
 		goesWith: ["indigo-jeans", "camel-cardigan", "felt-hat"],
 	},
@@ -142,7 +142,7 @@ export const products: Product[] = [
 			"A small-scale print on soft poplin with pearl-coloured buttons and a camp collar.",
 		photos: [
 			{ src: photoSrc("XKWNU0JJ9U"), pos: "72% 50%" },
-			{ src: photoSrc("XKWNU0JJ9U"), pos: "18% 50%", zoom: 1.4 },
+			{ src: photoSrc("XKWNU0JJ9U"), pos: "18% 50%", zoom: 1.15 },
 		],
 		goesWith: ["indigo-jeans", "camel-cardigan", "canvas-sneakers"],
 	},
@@ -159,7 +159,7 @@ export const products: Product[] = [
 			"A full skirt that moves, a fitted bodice and a border print at the hem. Midi length.",
 		photos: [
 			{ src: photoSrc("1CXI0CSPE5"), pos: "46% 50%" },
-			{ src: photoSrc("1CXI0CSPE5"), pos: "46% 75%", zoom: 1.8 },
+			{ src: photoSrc("1CXI0CSPE5"), pos: "46% 75%", zoom: 1.15 },
 		],
 		goesWith: ["tan-suede-jacket", "felt-hat", "oxford-shoes"],
 	},
@@ -194,7 +194,7 @@ export const products: Product[] = [
 		material: "Organic cotton denim",
 		description: "A straight leg in a mid-weight denim, cut to sit just above the hip.",
 		photos: [
-			{ src: photoSrc("WTLBU65VI8"), pos: "100% 10%", zoom: 1.5 },
+			{ src: photoSrc("WTLBU65VI8"), pos: "100% 10%", zoom: 1.15 },
 			{ src: photoSrc("0369993BB5"), pos: "42% 55%" },
 		],
 		goesWith: ["oat-cable-knit", "striped-linen-shirt", "tan-suede-jacket"],
@@ -214,7 +214,7 @@ export const products: Product[] = [
 		description: "A sharp little print in navy on ivory. A classic collar and a clean placket.",
 		photos: [
 			{ src: photoSrc("3WTQ3M15W8"), pos: "12% 45%" },
-			{ src: photoSrc("3WTQ3M15W8"), pos: "22% 35%", zoom: 1.8 },
+			{ src: photoSrc("3WTQ3M15W8"), pos: "22% 35%", zoom: 1.15 },
 		],
 		goesWith: ["indigo-jeans", "oxford-shoes", "camel-cardigan"],
 	},
@@ -230,7 +230,7 @@ export const products: Product[] = [
 		description: "A cap-toe oxford on a leather sole, stitched and hand-finished. Resoleable.",
 		photos: [
 			{ src: photoSrc("3WTQ3M15W8"), pos: "100% 60%" },
-			{ src: photoSrc("3WTQ3M15W8"), pos: "75% 60%", zoom: 1.8 },
+			{ src: photoSrc("3WTQ3M15W8"), pos: "75% 60%", zoom: 1.15 },
 		],
 		goesWith: ["dotted-shirt", "camel-cardigan", "indigo-jeans"],
 	},
@@ -262,7 +262,7 @@ export const products: Product[] = [
 		description: "A low-top with a flat sole and a plain toe. Wash cold, dry in the shade.",
 		photos: [
 			{ src: photoSrc("1U68PK9DJ0"), pos: "0% 85%" },
-			{ src: photoSrc("1U68PK9DJ0"), pos: "8% 60%", zoom: 1.8 },
+			{ src: photoSrc("1U68PK9DJ0"), pos: "8% 60%", zoom: 1.15 },
 		],
 		goesWith: ["indigo-jeans", "floral-cotton-shirt", "oat-cable-knit"],
 	},

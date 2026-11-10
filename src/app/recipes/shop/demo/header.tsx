@@ -38,6 +38,7 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
 	}, []);
 
 	const link = "shop-caps py-2 hover:underline underline-offset-8 decoration-1";
+	const sale = solid ? "text-destructive-ink" : "text-[oklch(0.82_0.14_28)]";
 
 	return (
 		<header
@@ -45,7 +46,7 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
 				"fixed inset-x-0 top-12 z-40 transition-colors duration-300",
 				solid
 					? "border-b border-border bg-background"
-					: "border-b border-transparent bg-transparent",
+					: "border-b border-transparent bg-transparent text-white",
 			)}
 		>
 			<div className="flex h-14 items-center gap-10 px-4 sm:px-6">
@@ -55,11 +56,7 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
 
 				<nav aria-label="Main" className="hidden gap-8 md:flex">
 					{nav.map((item) => (
-						<AppLink
-							key={item.label}
-							href={item.href}
-							className={cn(link, item.sale && "text-destructive-ink")}
-						>
+						<AppLink key={item.label} href={item.href} className={cn(link, item.sale && sale)}>
 							{item.label}
 						</AppLink>
 					))}
@@ -77,7 +74,10 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
 					<Drawer>
 						<DrawerTrigger
 							variant="ghost"
-							className={cn(link, "h-auto px-0 font-normal hover:bg-transparent md:hidden")}
+							className={cn(
+								link,
+								"h-auto px-0 font-normal text-inherit hover:bg-transparent hover:text-inherit md:hidden",
+							)}
 						>
 							Menu
 						</DrawerTrigger>

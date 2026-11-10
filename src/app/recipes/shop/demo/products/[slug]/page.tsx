@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: Props) {
 					{photos.map((photo) => (
 						<div
 							key={`${photo.src}${photo.pos}${photo.zoom}`}
-							className="aspect-[3/4] overflow-hidden bg-muted lg:aspect-[4/5]"
+							className="mx-auto aspect-[3/4] w-full max-w-[34rem] overflow-hidden bg-muted lg:aspect-[4/5]"
 						>
 							<Photo
 								photo={photo}

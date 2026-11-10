@@ -31,14 +31,25 @@ export default function Home() {
 					fetchPriority="high"
 				/>
 
-				<div className="absolute inset-x-0 bottom-0 px-4 pb-8 sm:px-6 sm:pb-12">
-					<h1 className="shop-display max-w-[11ch] text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
+				{/* Scrims keep the white header and headline readable on any part of the photo. */}
+				<div
+					aria-hidden="true"
+					className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent"
+				/>
+
+				<div
+					aria-hidden="true"
+					className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/70 via-black/35 to-transparent"
+				/>
+
+				<div className="absolute inset-x-0 bottom-0 px-4 pb-8 text-white sm:px-6 sm:pb-12">
+					<h1 className="shop-display max-w-[11ch] text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">
 						Winter, in green
 					</h1>
 
 					<a
 						href="#collection"
-						className="shop-caps mt-6 inline-block py-2 underline underline-offset-8"
+						className="shop-caps mt-6 inline-block py-2 underline underline-offset-8 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/70"
 					>
 						Twelve pieces, below
 					</a>
