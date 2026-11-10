@@ -1,0 +1,104 @@
+/*
+ * A game-launcher look for the item shop demo: deep violet-black, flat colour blocks, square
+ * corners, dark only. `GameTheme` puts the class on <html> so toasts, which render outside the
+ * page, take it too. The dark tokens are repeated for `html.game-shop`, so the page stays dark when the site's theme is light.
+ */
+html.game-shop,
+html.game-shop.dark {
+	--primary-ink: oklch(var(--accent-ink-dark) var(--accent-chroma) var(--accent-hue));
+	--background: oklch(0.19 0.003 286);
+	--foreground: oklch(0.96 0 0);
+	--card: oklch(0.235 0.003 286);
+	--card-foreground: oklch(0.96 0 0);
+	--popover: oklch(0.255 0.003 286);
+	--popover-foreground: oklch(0.96 0 0);
+	--secondary: oklch(0.3 0.003 286);
+	--secondary-foreground: oklch(0.96 0 0);
+	--muted: oklch(0.27 0.003 286);
+	--muted-foreground: oklch(0.72 0.006 286);
+	--accent: oklch(1 0 0 / 8%);
+	--accent-foreground: oklch(0.96 0 0);
+	--destructive: oklch(0.58 0.2 25);
+	--destructive-hover: oklch(0.53 0.2 25);
+	--success: oklch(0.74 0.17 150);
+	--success-foreground: oklch(0.2 0.05 150);
+	--warning: oklch(0.78 0.15 65);
+	--destructive-ink: oklch(0.8 0.2 25);
+	--success-ink: oklch(0.74 0.17 150);
+	--warning-ink: oklch(0.72 0.15 65);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--field: oklch(1 0 0 / 4.5%);
+	--control: oklch(1 0 0 / 4.5%);
+	--control-border: var(--input);
+	--raised: oklch(1 0 0 / 20%);
+	--raised-ring: oklch(1 0 0 / 10%);
+	--track: oklch(1 0 0 / 12%);
+	/* Same hues stepped for the dark card */
+	--chart-1: #3987e5;
+	--chart-2: #d95926;
+	--chart-3: #199e70;
+	--chart-4: #c98500;
+	--chart-5: #d55181;
+	--chart-6: #008300;
+	--chart-7: #9085e9;
+	--chart-8: #e66767;
+	color-scheme: dark;
+}
+
+html.game-shop,
+html.game-shop.dark {
+	--radius: 0;
+	--radius-sm: 0;
+	--radius-md: 0;
+	--radius-lg: 0;
+	--radius-xl: 0;
+	--radius-2xl: 0;
+	--shadow-xs: none;
+	--shadow-sm: none;
+	--shadow-md: none;
+	--shadow-lg: none;
+	--background: #0e0a1a;
+	--foreground: oklch(0.985 0 0);
+	--card: #1a1430;
+	--card-foreground: oklch(0.985 0 0);
+	--popover: #1a1430;
+	--popover-foreground: oklch(0.985 0 0);
+	--muted: #241c3f;
+	--muted-foreground: oklch(0.78 0.02 290);
+	--border: oklch(1 0 0 / 14%);
+	color-scheme: dark;
+}
+
+html.game-shop .game-display {
+	font-family: var(--font-game-display), system-ui, sans-serif;
+	font-weight: 400;
+	letter-spacing: 0.01em;
+}
+
+html.game-shop {
+	--font-sans: var(--font-game-body), system-ui, sans-serif;
+	scroll-behavior: smooth;
+}
+
+@keyframes game-feed-in {
+	from {
+		transform: translateY(-12px);
+		opacity: 0;
+	}
+
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+.game-feed-in {
+	animation: game-feed-in 0.35s steps(6) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.game-feed-in {
+		animation: none;
+	}
+}

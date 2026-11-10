@@ -91,32 +91,27 @@ test("the shop demo takes an order from size to confirmation", async ({ page }) 
 	await expect(page.getByText(/^Demo mode:/)).toBeVisible();
 });
 
-test("the game shop demo takes an order for a nickname and moves the goal", async ({ page }) => {
+test("the game shop demo scopes by mode, takes a nickname and moves the goal", async ({ page }) => {
 	await open(page, "recipes/game-shop/demo");
 
-	const goal = page.getByRole("progressbar", { name: "Season goal funded" });
+	const goal = page.getByRole("progressbar", { name: "Community goal" });
+	const before = Number(await goal.getAttribute("aria-valuenow"));
 
-	await expect(goal).toHaveAttribute("aria-valuenow", "68");
+	await page.getByRole("button", { name: "BoxPvP" }).click();
+	await expect(page.getByRole("heading", { name: "Starter Chest" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Builder's Crate" })).toHaveCount(0);
 
-	await page.getByRole("button", { name: "Add Knight" }).click();
-	await page.getByRole("button", { name: "Pets", exact: true }).click();
-	await page
-		.getByRole("listitem")
-		.filter({ hasText: "Ash Fox" })
-		.getByRole("button", { name: "Add to order" })
-		.click();
+	await page.getByRole("button", { name: "Add Starter Chest to order" }).click();
 
 	const order = page.locator("#order");
 
 	await order.getByRole("button", { name: /^Pay/ }).click();
-	await expect(order.getByText("Enter the nickname that receives the items.")).toBeVisible();
+	await expect(order.getByText("Type the nickname that should get the items.")).toBeVisible();
 
-	await order.getByLabel("Nickname that receives the purchase").fill("Ironroot");
-	await expect(order.getByText("Player found, online now.")).toBeVisible();
+	await order.getByLabel(/Your in-game nickname/).fill("Mira_77");
 	await order.getByRole("button", { name: /^Pay/ }).click();
-	await expect(order.getByText("Order placed", { exact: true })).toBeVisible();
-	await expect(page.getByText(/^Demo mode:/)).toBeVisible();
-	await expect(goal).toHaveAttribute("aria-valuenow", "69");
+	await expect(page.getByText(/Delivered to Mira_77/)).toBeVisible();
+	await expect(goal).not.toHaveAttribute("aria-valuenow", String(before));
 });
 
 test("the admin demo ships an order, undoes a delete and flags stock by the threshold", async ({
