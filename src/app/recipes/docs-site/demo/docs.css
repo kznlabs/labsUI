@@ -1,0 +1,5 @@
+/* Dense and fairly square: a reference you scan, not a brochure. */
+html.docs-dense {
+	--radius: 0.375rem;
+	scroll-padding-top: 7.5rem;
+}

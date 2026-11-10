@@ -40,9 +40,9 @@ for (const recipe of recipes) {
 const demoPages = [
 	"blog/demo/posts/what-a-lockfile-promises",
 	"blog/demo/about",
-	"docs-site/demo/create-client",
-	"docs-site/demo/interceptors",
-	"docs-site/demo/changelog",
+	"docs-site/demo/guide/quick-start",
+	"docs-site/demo/api/tern",
+	"docs-site/demo/plugins/cors",
 	"shop/demo/products/oat-cable-knit",
 	"shop/demo/products/oxford-shoes",
 	"shop/demo/checkout",
@@ -226,6 +226,28 @@ test("the portfolio demo filters projects and answers a message in demo mode", a
 	await page.getByRole("button", { name: "Send message" }).click();
 	await expect(page.getByText("Thanks, Jane!")).toBeVisible();
 	await expect(page.getByText(/^Demo mode:/)).toBeVisible();
+});
+
+test("the docs demo switches the sample language, searches with the keyboard and pages with [ and ]", async ({
+	page,
+}) => {
+	await open(page, "recipes/docs-site/demo/guide/quick-start");
+
+	const sample = page.getByText("type Station = {").first();
+
+	await expect(sample).toBeVisible();
+
+	await page.getByRole("button", { name: "JS", exact: true }).click();
+	await expect(page.getByText("type Station = {")).toHaveCount(0);
+
+	await page.getByRole("button", { name: "Search docs" }).click();
+	await page.getByRole("combobox").fill("preflight");
+	await page.getByRole("option", { name: "cors", exact: true }).click();
+	await expect(page).toHaveURL(/\/plugins\/cors\/?(#.*)?$/);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+	await page.keyboard.press("]");
+	await expect(page).not.toHaveURL(/\/plugins\/cors\/?$/);
 });
 
 test("a card's Open demo opens the demo", async ({ page }) => {
