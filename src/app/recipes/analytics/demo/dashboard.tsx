@@ -10,6 +10,7 @@ import { Chart } from "@/components/ui/chart";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
+import { Reveal } from "@/components/ui/reveal";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
@@ -272,214 +273,233 @@ export function Dashboard() {
 				aria-label="Key figures"
 				className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
 			>
-				<StatTile
-					label="Revenue"
-					value={<Counter to={Math.round(now.revenue)} prefix="€" />}
-					delta={change(now.revenue, then.revenue)}
-					period={versus}
-					data={rows}
-					dataKey="revenue"
-					format={currencyFormat}
-				/>
+				<Reveal delay={0.0}>
+					<StatTile
+						label="Revenue"
+						value={<Counter to={Math.round(now.revenue)} prefix="€" />}
+						delta={change(now.revenue, then.revenue)}
+						period={versus}
+						data={rows}
+						dataKey="revenue"
+						format={currencyFormat}
+					/>
+				</Reveal>
 
-				<StatTile
-					label="Orders"
-					value={<Counter to={now.orders} />}
-					delta={change(now.orders, then.orders)}
-					period={versus}
-					data={rows}
-					dataKey="orders"
-				/>
+				<Reveal delay={0.05}>
+					<StatTile
+						label="Orders"
+						value={<Counter to={now.orders} />}
+						delta={change(now.orders, then.orders)}
+						period={versus}
+						data={rows}
+						dataKey="orders"
+					/>
+				</Reveal>
 
-				<StatTile
-					label="Average order"
-					value={<Counter to={now.average} prefix="€" decimals={2} />}
-					delta={change(now.average, then.average)}
-					period={versus}
-					data={rows}
-					dataKey="average"
-					format={{ style: "currency", currency: store.currency }}
-				/>
+				<Reveal delay={0.1}>
+					<StatTile
+						label="Average order"
+						value={<Counter to={now.average} prefix="€" decimals={2} />}
+						delta={change(now.average, then.average)}
+						period={versus}
+						data={rows}
+						dataKey="average"
+						format={{ style: "currency", currency: store.currency }}
+					/>
+				</Reveal>
 
-				<StatTile
-					label="Conversion rate"
-					value={<Counter to={now.conversion} suffix="%" decimals={2} />}
-					delta={change(now.conversion, then.conversion)}
-					period={versus}
-					data={rows}
-					dataKey="rate"
-					format={{ style: "percent", maximumFractionDigits: 2 }}
-				/>
+				<Reveal delay={0.15}>
+					<StatTile
+						label="Conversion rate"
+						value={<Counter to={now.conversion} suffix="%" decimals={2} />}
+						delta={change(now.conversion, then.conversion)}
+						period={versus}
+						data={rows}
+						dataKey="rate"
+						format={{ style: "percent", maximumFractionDigits: 2 }}
+					/>
+				</Reveal>
 			</section>
 
 			<div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-				<Card>
-					<CardHeader className="flex flex-wrap items-start justify-between gap-3">
-						<div>
-							<CardTitle as="h2">{shown.label} over time</CardTitle>
+				<Reveal delay={0.05}>
+					<Card>
+						<CardHeader className="flex flex-wrap items-start justify-between gap-3">
+							<div>
+								<CardTitle as="h2">{shown.label} over time</CardTitle>
 
-							<CardDescription>
-								{metric === "revenue" ? euroWhole.format(now.revenue) : whole.format(now[metric])}{" "}
-								by {grain}
-								{compare ? ", the period before in the second color" : ""}
-							</CardDescription>
-						</div>
-
-						<div className="flex flex-wrap items-center gap-4">
-							<div className="flex items-center gap-2">
-								<Switch id="compare" checked={compare} onCheckedChange={setCompare} />
-
-								<Label htmlFor="compare">Compare</Label>
+								<CardDescription>
+									{metric === "revenue" ? euroWhole.format(now.revenue) : whole.format(now[metric])}{" "}
+									by {grain}
+									{compare ? ", the period before in the second color" : ""}
+								</CardDescription>
 							</div>
 
-							<ToggleGroup
-								size="sm"
-								aria-label="Metric"
-								value={metric}
-								onValueChange={(value) => setMetric(value as Metric)}
-							>
-								{metrics.map((item) => (
-									<ToggleGroupItem key={item.value} value={item.value}>
-										{item.label}
-									</ToggleGroupItem>
-								))}
-							</ToggleGroup>
-						</div>
-					</CardHeader>
+							<div className="flex flex-wrap items-center gap-4">
+								<div className="flex items-center gap-2">
+									<Switch id="compare" checked={compare} onCheckedChange={setCompare} />
 
-					<CardContent>
-						<Chart
-							type={grain === "day" ? "area" : "bar"}
-							label={`${shown.label} by ${grain}`}
-							data={rows}
-							index="x"
-							series={[
-								{ key: metric, label: "This period" },
-								...(compare ? [{ key: shown.previous, label: "Period before" }] : []),
-							]}
-							format={shown.format}
-							locale={store.locale}
-							height={380}
-						/>
-					</CardContent>
-				</Card>
+									<Label htmlFor="compare">Compare</Label>
+								</div>
 
-				<Live />
-			</div>
-
-			<div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-				<Card>
-					<CardHeader className="flex flex-wrap items-start justify-between gap-3">
-						<div>
-							<CardTitle as="h2">Top products</CardTitle>
-
-							<CardDescription>
-								Units and revenue in the range, change against the period before.
-							</CardDescription>
-						</div>
-
-						<Select
-							aria-label="Category"
-							options={categories}
-							value={category}
-							onValueChange={setCategory}
-							className="w-44"
-						/>
-					</CardHeader>
-
-					<CardContent>
-						<DataTable
-							label="Top products"
-							data={products}
-							columns={columns}
-							getRowId={(row) => row.id}
-							rowLabel={(row) => row.name}
-							defaultSort={{ id: "revenue", dir: "descending" }}
-							searchable
-							searchPlaceholder="Search products"
-							pageSize={8}
-						/>
-					</CardContent>
-				</Card>
-
-				<div className="grid gap-6">
-					<Card>
-						<CardHeader>
-							<CardTitle as="h2">Channels</CardTitle>
-
-							<CardDescription>Where revenue came from.</CardDescription>
-						</CardHeader>
-
-						<CardContent className="grid gap-4">
-							<Chart
-								type="bar"
-								stacked
-								label={`Revenue by channel and ${grain}`}
-								data={rows}
-								index="x"
-								series={channels.map((channel) => ({ key: channel.id, label: channel.label }))}
-								format={currencyFormat}
-								locale={store.locale}
-								height={180}
-							/>
-
-							<ul className="grid gap-2 text-sm">
-								{channels.map((channel, i) => (
-									<li key={channel.id} className="flex items-center gap-2">
-										<span aria-hidden="true" className={cn("size-2 rounded-full", chartFill[i])} />
-
-										<span className="flex-1">{channel.label}</span>
-
-										<span className="tabular-nums">{euroWhole.format(channel.revenue)}</span>
-
-										<Change value={channel.change} label={versus} />
-									</li>
-								))}
-							</ul>
-						</CardContent>
-					</Card>
-
-					<Card>
-						<CardHeader>
-							<CardTitle as="h2">Orders by country</CardTitle>
-
-							<CardDescription>
-								{whole.format(countryTotal)} orders, {Math.round(now.returning)}% from returning
-								customers.
-							</CardDescription>
+								<ToggleGroup
+									size="sm"
+									aria-label="Metric"
+									value={metric}
+									onValueChange={(value) => setMetric(value as Metric)}
+								>
+									{metrics.map((item) => (
+										<ToggleGroupItem key={item.value} value={item.value}>
+											{item.label}
+										</ToggleGroupItem>
+									))}
+								</ToggleGroup>
+							</div>
 						</CardHeader>
 
 						<CardContent>
-							<ul className="grid gap-3 text-sm">
-								{countries.map((country) => {
-									const share = countryTotal ? (country.orders / countryTotal) * 100 : 0;
-
-									return (
-										<li key={country.id} className="grid gap-1.5">
-											<div className="flex justify-between gap-2">
-												<span>{country.label}</span>
-
-												<span className="text-muted-foreground tabular-nums">
-													{whole.format(country.orders)} · {share.toFixed(0)}%
-												</span>
-											</div>
-
-											<span
-												aria-hidden="true"
-												className="h-1.5 overflow-hidden rounded-full bg-foreground/10"
-											>
-												<span
-													className="block h-full rounded-full bg-chart-1"
-													style={{ width: `${share * 2.5}%` }}
-												/>
-											</span>
-										</li>
-									);
-								})}
-							</ul>
+							<Chart
+								type={grain === "day" ? "area" : "bar"}
+								label={`${shown.label} by ${grain}`}
+								data={rows}
+								index="x"
+								series={[
+									{ key: metric, label: "This period" },
+									...(compare ? [{ key: shown.previous, label: "Period before" }] : []),
+								]}
+								format={shown.format}
+								locale={store.locale}
+								height={380}
+							/>
 						</CardContent>
 					</Card>
-				</div>
+				</Reveal>
+
+				<Reveal delay={0.1}>
+					<Live />
+				</Reveal>
+			</div>
+
+			<div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+				<Reveal delay={0.05}>
+					<Card>
+						<CardHeader className="flex flex-wrap items-start justify-between gap-3">
+							<div>
+								<CardTitle as="h2">Top products</CardTitle>
+
+								<CardDescription>
+									Units and revenue in the range, change against the period before.
+								</CardDescription>
+							</div>
+
+							<Select
+								aria-label="Category"
+								options={categories}
+								value={category}
+								onValueChange={setCategory}
+								className="w-44"
+							/>
+						</CardHeader>
+
+						<CardContent>
+							<DataTable
+								label="Top products"
+								data={products}
+								columns={columns}
+								getRowId={(row) => row.id}
+								rowLabel={(row) => row.name}
+								defaultSort={{ id: "revenue", dir: "descending" }}
+								searchable
+								searchPlaceholder="Search products"
+								pageSize={8}
+							/>
+						</CardContent>
+					</Card>
+				</Reveal>
+
+				<Reveal delay={0.05}>
+					<div className="grid gap-6">
+						<Card>
+							<CardHeader>
+								<CardTitle as="h2">Channels</CardTitle>
+
+								<CardDescription>Where revenue came from.</CardDescription>
+							</CardHeader>
+
+							<CardContent className="grid gap-4">
+								<Chart
+									type="bar"
+									stacked
+									label={`Revenue by channel and ${grain}`}
+									data={rows}
+									index="x"
+									series={channels.map((channel) => ({ key: channel.id, label: channel.label }))}
+									format={currencyFormat}
+									locale={store.locale}
+									height={180}
+								/>
+
+								<ul className="grid gap-2 text-sm">
+									{channels.map((channel, i) => (
+										<li key={channel.id} className="flex items-center gap-2">
+											<span
+												aria-hidden="true"
+												className={cn("size-2 rounded-full", chartFill[i])}
+											/>
+
+											<span className="flex-1">{channel.label}</span>
+
+											<span className="tabular-nums">{euroWhole.format(channel.revenue)}</span>
+
+											<Change value={channel.change} label={versus} />
+										</li>
+									))}
+								</ul>
+							</CardContent>
+						</Card>
+
+						<Card>
+							<CardHeader>
+								<CardTitle as="h2">Orders by country</CardTitle>
+
+								<CardDescription>
+									{whole.format(countryTotal)} orders, {Math.round(now.returning)}% from returning
+									customers.
+								</CardDescription>
+							</CardHeader>
+
+							<CardContent>
+								<ul className="grid gap-3 text-sm">
+									{countries.map((country) => {
+										const share = countryTotal ? (country.orders / countryTotal) * 100 : 0;
+
+										return (
+											<li key={country.id} className="grid gap-1.5">
+												<div className="flex justify-between gap-2">
+													<span>{country.label}</span>
+
+													<span className="text-muted-foreground tabular-nums">
+														{whole.format(country.orders)} · {share.toFixed(0)}%
+													</span>
+												</div>
+
+												<span
+													aria-hidden="true"
+													className="h-1.5 overflow-hidden rounded-full bg-foreground/10"
+												>
+													<span
+														className="block h-full rounded-full bg-chart-1"
+														style={{ width: `${share * 2.5}%` }}
+													/>
+												</span>
+											</li>
+										);
+									})}
+								</ul>
+							</CardContent>
+						</Card>
+					</div>
+				</Reveal>
 			</div>
 		</main>
 	);
