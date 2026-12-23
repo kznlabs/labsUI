@@ -194,6 +194,58 @@ project.
 - `--json` on any command prints one JSON document on stdout; npm output goes
   to stderr. Errors are `{ "error": "…" }` with exit code 1.
 
+## Content Security Policy
+
+labsUI works under a strict policy with a nonce. The parts it needs:
+
+| Directive                        | Why                                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `script-src` with a nonce        | `themeScript` runs inline, before the first paint                                                            |
+| `style-src-attr 'unsafe-inline'` | Springs and highlighted code render `style` attributes on the server                                         |
+| `script-src 'wasm-unsafe-eval'`  | Only if `Code` highlights in the browser. Pass it `tokens` from `highlightCode()` and you can leave this out |
+
+In Next.js, make the nonce in `proxy.ts`:
+
+```ts
+import { type NextRequest, NextResponse } from "next/server";
+
+export function proxy(request: NextRequest) {
+	const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+	const policy = [
+		"default-src 'self'",
+		`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+		`style-src 'self' 'nonce-${nonce}'`,
+		"style-src-attr 'unsafe-inline'",
+		"img-src 'self' blob: data:",
+		"object-src 'none'",
+		"base-uri 'self'",
+		"form-action 'self'",
+		"frame-ancestors 'none'",
+	].join("; ");
+	const headers = new Headers(request.headers);
+
+	headers.set("x-nonce", nonce);
+	headers.set("Content-Security-Policy", policy);
+
+	const response = NextResponse.next({ request: { headers } });
+
+	response.headers.set("Content-Security-Policy", policy);
+
+	return response;
+}
+```
+
+Then pass it to the theme script in the root layout:
+
+```tsx
+const nonce = (await headers()).get("x-nonce") ?? undefined;
+
+<script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />;
+```
+
+`headers` comes from `next/headers`. Reading it renders every page per request,
+which a nonce needs. `next dev` also needs `'unsafe-eval'` in `script-src`.
+
 ## Options
 
 | Flag               | Meaning                                                            |
