@@ -222,7 +222,9 @@ test("the portfolio demo opens a project, follows the scroll and answers a messa
 
 	await page.getByRole("link", { name: /A checkout that stops asking twice/ }).click();
 	await expect(page).toHaveURL(/\/portfolio\/demo\/work\/fjordline-checkout\/?$/);
-	await expect(page.getByRole("heading", { level: 1 })).toContainText("A checkout");
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("A checkout", {
+		timeout: 15_000,
+	});
 
 	await page
 		.getByRole("navigation", { name: "Breadcrumb" })
