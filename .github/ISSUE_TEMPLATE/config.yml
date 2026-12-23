@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/kznlabs/labsUI/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: Documentation
+    url: https://kznlabs.github.io/labsUI
+    about: Props, examples and live demos for every component.

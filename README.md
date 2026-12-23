@@ -168,6 +168,12 @@ bunx markdownlint-cli2      # Markdown
 The docs site deploys from `main` to GitHub Pages. A `cli-v<version>` tag
 publishes the CLI to npm and JSR.
 
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Report
+security problems [privately](SECURITY.md) and accessibility barriers as described
+in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
 ## License
 
 [MIT](LICENSE)
