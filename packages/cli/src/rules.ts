@@ -22,6 +22,8 @@ is asked, offer \`labsui update <name>\` instead of editing by hand.
   recipes: \`labsui view <recipe>\` lists the components a checked build used
   and the patterns it needed.
 - After changing the setup, run \`labsui doctor\`.
+- Commands are shown with \`npx\`; \`bunx\`, \`pnpm dlx\`, \`yarn dlx\` and
+  Deno work the same. Use the project's own.
 
 ## Look and layout
 
@@ -65,4 +67,16 @@ is asked, offer \`labsui update <name>\` instead of editing by hand.
   (\`${alias}lib/link\`, \`Link\` from \`next/link\`). Then nav, footer,
   pager, sidebar and card links route on the client; no \`onNavigate\` needed.
 - Pointer targets are at least 24×24 px. Prefer native validation
-  (\`required\`, \`type\`, \`pattern\`).`;
+  (\`required\`, \`type\`, \`pattern\`).
+
+## Before reporting a problem in labsUI
+
+- Rule out a local edit or an old version: \`labsui diff <name>\`.
+- Read the component's source and its docs (\`labsui view <name>\`): the
+  behavior may be there already, or be deliberate.
+- Reproduce it. Colors, focus, layout and accessible names need a real
+  browser, not a reading of the classes. Name the browser and version.
+- Say which points you reproduced and which you only suspect.
+- Report at <https://github.com/kznlabs/labsUI/issues>, one problem per
+  issue, without code or names from a private project, and only when the user
+  asks for it.`;
