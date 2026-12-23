@@ -36,6 +36,37 @@ test.describe("server HTML", () => {
 	});
 });
 
+test.describe("button", () => {
+	only("button");
+	test("has its label once, and a swap never narrows it", async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: "no-preference" });
+		await open(page, "e2e/display");
+
+		const label = "Save the async way";
+		const button = page.getByRole("button", { name: label });
+
+		await expect(page.getByText(label)).toHaveCount(1);
+
+		const { before, narrowest } = await button.evaluate(async (element: HTMLElement) => {
+			const before = element.offsetWidth;
+			let narrowest = before;
+			const end = performance.now() + 1500;
+
+			element.click();
+
+			while (performance.now() < end) {
+				await new Promise(requestAnimationFrame);
+				narrowest = Math.min(narrowest, element.offsetWidth);
+			}
+
+			return { before, narrowest };
+		});
+
+		expect(narrowest).toBeGreaterThanOrEqual(before);
+		await expect(button).not.toHaveAttribute("aria-busy");
+	});
+});
+
 test.describe("prose", () => {
 	only("prose");
 	test("wide blocks scroll by keyboard, short ones stay out of the tab order", async ({ page }) => {

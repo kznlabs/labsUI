@@ -98,6 +98,10 @@ export function Button({
 	const done = status === "success";
 	const phase: Phase = done ? "success" : busy ? "loading" : armed ? "armed" : "idle";
 	const motionProps = slideProps(swap);
+	/** Has the label ever swapped? Until then the visible one holds the width by itself. */
+	const [swapped, setSwapped] = useState(phase !== "idle");
+
+	if (phase !== "idle" && !swapped) setSwapped(true);
 
 	useEffect(() => {
 		if (!armed) return;
@@ -155,9 +159,9 @@ export function Button({
 			onKeyDown={handleKeyDown}
 			{...props}
 		>
-			{/* Hidden copies of every label reserve the widest one, so swaps never resize the button. */}
+			{/* Hidden copies of the other labels reserve the widest one, so swaps never resize the button. */}
 			<span className="inline-grid justify-items-center">
-				{children !== undefined && <SizerLabel>{children}</SizerLabel>}
+				{swapped && children !== undefined && <SizerLabel>{children}</SizerLabel>}
 
 				{loadingLabel !== undefined && <SizerLabel>{loadingLabel}</SizerLabel>}
 
