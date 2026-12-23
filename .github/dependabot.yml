@@ -20,3 +20,7 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # 7.1 changed the API build-api.ts uses
+      - dependency-name: typescript
+        update-types: [version-update:semver-minor, version-update:semver-major]

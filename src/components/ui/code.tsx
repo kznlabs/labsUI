@@ -17,9 +17,7 @@ export type LineRange = number | [from: number, to: number];
  * column range (String#slice indices) on one line.
  */
 export type CodeMark =
-	| string
-	| { text: string; line?: number }
-	| { line: number; start: number; end: number };
+	string | { text: string; line?: number } | { line: number; start: number; end: number };
 
 type Annotations = {
 	/** Gutter numbers; a number sets the first line's number (for excerpts). */
