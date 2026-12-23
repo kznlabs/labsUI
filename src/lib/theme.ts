@@ -79,5 +79,8 @@ export function setAccent(accent: Accent) {
 	window.dispatchEvent(new Event(EVENT));
 }
 
-/** Inline pre-paint script for <head>: prevents a light/dark (and accent) flash. */
+/**
+ * Inline pre-paint script for <head>: prevents a light/dark (and accent) flash. Under a Content
+ * Security Policy without 'unsafe-inline', give the <script> a nonce or allow its hash.
+ */
 export const themeScript = `(function(){try{var t=localStorage.getItem("${KEY}");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);var a=localStorage.getItem("${ACCENT_KEY}");if(a&&a!=="blue")document.documentElement.dataset.accent=a}catch(e){}})()`;
