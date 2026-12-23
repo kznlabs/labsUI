@@ -1,6 +1,13 @@
 "use client";
 
-import { type ComponentProps, type RefObject, useEffect, useRef } from "react";
+import {
+	type ComponentProps,
+	type Ref,
+	type RefObject,
+	useEffect,
+	useImperativeHandle,
+	useRef,
+} from "react";
 import { cn } from "@/lib/utils";
 
 type Axis = "y" | "x";
@@ -114,6 +121,8 @@ type ScrollAreaProps = ComponentProps<"div"> & {
 	orientation?: "vertical" | "horizontal" | "both";
 	/** Classes for the scrolling viewport (padding goes here). */
 	viewportClassName?: string;
+	/** The element that scrolls, to read or set its position. `ref` is the outer box. */
+	viewportRef?: Ref<HTMLDivElement>;
 };
 
 /**
@@ -126,12 +135,15 @@ export function ScrollArea({
 	orientation = "vertical",
 	className,
 	viewportClassName,
+	viewportRef,
 	children,
 	"aria-label": label,
 	...props
 }: ScrollAreaProps) {
 	const root = useRef<HTMLDivElement>(null);
 	const viewport = useRef<HTMLDivElement>(null);
+
+	useImperativeHandle(viewportRef, () => viewport.current as HTMLDivElement, []);
 
 	// data-scrolling shows the thumbs while scrolling and a moment after.
 	useEffect(() => {

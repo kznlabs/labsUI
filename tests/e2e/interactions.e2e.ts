@@ -144,6 +144,15 @@ test.describe("scroll-area", () => {
 		await page.mouse.wheel(0, 200);
 		await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
 	});
+
+	test("viewportRef is the element that scrolls", async ({ page }) => {
+		await open(page, "e2e/display");
+		await page.getByRole("button", { name: "Scroll the log" }).click();
+
+		const region = page.getByRole("region", { name: "Ref log" });
+
+		await expect.poll(() => region.evaluate((element) => element.scrollTop)).toBe(100);
+	});
 });
 
 test.describe("theme-toggle", () => {

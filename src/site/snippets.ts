@@ -1482,6 +1482,32 @@ export function ModLog({ entries }: { entries: { id: string; text: string }[] })
   );
 }`,
 		},
+		{
+			name: "jump-to-latest.tsx",
+			code: `"use client";
+
+import { useRef, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+export function LiveLog({ children }: { children: ReactNode }) {
+  const viewport = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="grid gap-3">
+      <ScrollArea viewportRef={viewport} aria-label="Live log" className="h-64 rounded-xl border">
+        {children}
+      </ScrollArea>
+      <Button
+        variant="outline"
+        onClick={() => viewport.current?.scrollTo({ top: viewport.current.scrollHeight })}
+      >
+        Jump to latest
+      </Button>
+    </div>
+  );
+}`,
+		},
 	],
 	resizable: [
 		{
