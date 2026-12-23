@@ -7,22 +7,22 @@ import { cn } from "@/lib/utils";
 const variants = {
 	default: { box: "border-border bg-card", icon: "text-muted-foreground", glyph: <Info /> },
 	info: {
-		box: "border-primary/20 bg-[color-mix(in_oklch,var(--color-primary)_7%,var(--color-card))]",
+		box: "border-primary/20 bg-[color-mix(in_oklab,var(--color-primary)_7%,var(--color-card))]",
 		icon: "text-primary-ink",
 		glyph: <Info />,
 	},
 	success: {
-		box: "border-success/25 bg-[color-mix(in_oklch,var(--color-success)_8%,var(--color-card))]",
+		box: "border-success/25 bg-[color-mix(in_oklab,var(--color-success)_8%,var(--color-card))]",
 		icon: "text-success-ink",
 		glyph: <CircleCheck />,
 	},
 	warning: {
-		box: "border-warning/30 bg-[color-mix(in_oklch,var(--color-warning)_10%,var(--color-card))]",
+		box: "border-warning/30 bg-[color-mix(in_oklab,var(--color-warning)_10%,var(--color-card))]",
 		icon: "text-warning-ink",
 		glyph: <TriangleAlert />,
 	},
 	destructive: {
-		box: "border-destructive/25 bg-[color-mix(in_oklch,var(--color-destructive)_7%,var(--color-card))]",
+		box: "border-destructive/25 bg-[color-mix(in_oklab,var(--color-destructive)_7%,var(--color-card))]",
 		icon: "text-destructive-ink",
 		glyph: <CircleAlert />,
 	},
