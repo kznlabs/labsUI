@@ -172,7 +172,14 @@ export function Sidebar({
 					group.collapsible && group.label ? (
 						// biome-ignore lint/suspicious/noArrayIndexKey: groups are positional and have no ids
 						<Collapsible key={i} defaultOpen={group.defaultOpen ?? true}>
-							<CollapsibleTrigger className={cn("px-2.5 pb-1 text-muted-foreground text-xs", fade)}>
+							{/* Invisible in the rail: no Tab stop, but it still names the group. */}
+							<CollapsibleTrigger
+								tabIndex={collapsed ? -1 : undefined}
+								className={cn(
+									"px-2.5 pb-1 text-muted-foreground text-xs group-data-[state=collapsed]/sidebar:pointer-events-none",
+									fade,
+								)}
+							>
 								{group.label}
 							</CollapsibleTrigger>
 
