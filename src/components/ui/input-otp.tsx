@@ -212,7 +212,7 @@ export function InputOTP({
 						animate={{ opacity: 1, scaleX: 1 }}
 						exit={{ opacity: 0, scaleX: 0.2 }}
 						transition={spring}
-						className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-lg border border-success/60 bg-[color-mix(in_oklch,var(--color-success)_10%,var(--color-card))] shadow-xs"
+						className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-lg border border-success/60 bg-[color-mix(in_oklab,var(--color-success)_10%,var(--color-card))] shadow-xs"
 					>
 						<span className="relative grid size-5 shrink-0 place-items-center">
 							<motion.span
