@@ -67,6 +67,7 @@ docs page `id`; exact props, types and examples are in
   buttons with `onPageChange`.
 - `sidebar`: SidebarLayout, Sidebar, SidebarTrigger. ⌘B toggles the icon rail;
   below `md` it is a left Drawer; an item's `id` defaults to `href`, else label.
+  `useSidebar()` for your own trigger or for closing the drawer from `header`.
 - `tabs`: Tabs, TabsList, TabsTrigger, TabsContent. Panels stay in the DOM.
 - `pager`: Pager. Server-safe; `onNavigate` only from client parents. Layout
   follows its container.
