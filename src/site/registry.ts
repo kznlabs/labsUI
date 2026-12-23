@@ -735,6 +735,24 @@ export const registry: Entry[] = [
 		usage: `<PlanCard name="Gold" price={129} compareAt={149} lowestPrice={149} note="forever" features={["Cosmetic trail"]} cta={<Button className="w-full">Buy</Button>} />`,
 	},
 	{
+		id: "message-list",
+		group: "Blocks",
+		name: "Message List",
+		file: "blocks/message-list.tsx",
+		description:
+			"Scrolling chat history. It starts at the newest message and follows it while a reply streams in, stops when the reader scrolls up and offers a button back down. Older messages load near the top without moving what's on screen.",
+		usage: `<MessageList className="h-96" hasOlder={hasOlder} onLoadOlder={loadOlder} jumpKey={lastSentId}>{messages.map((message) => <MessageBubble key={message.id} from={message.from}>{message.text}</MessageBubble>)}</MessageList>`,
+	},
+	{
+		id: "message-composer",
+		group: "Blocks",
+		name: "Message Composer",
+		file: "blocks/message-composer.tsx",
+		description:
+			"Message field that grows with its text. Enter or Ctrl/⌘ Enter sends, input methods for Japanese or Chinese keep their Enter, and Send turns into Stop while a reply is on its way. Takes picked, dropped and pasted files, and gives the text back when sending fails.",
+		usage: `<MessageComposer placeholder="Write a message" onSend={(text) => send(text)} busy={replying} onStop={stop} onFiles={addFiles} />`,
+	},
+	{
 		id: "testimonial",
 		group: "Blocks",
 		name: "Testimonial",

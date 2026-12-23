@@ -101,6 +101,8 @@ const demos: Record<
 	resizable: { node: <Demo name="ResizableDemo" />, tabs: true },
 	pricing: { node: <Demo name="PricingDemo" />, preview: "items-start" },
 	"plan-card": { node: <Demo name="PlanCardDemo" />, preview: "items-start" },
+	"message-list": { node: <Demo name="MessageListDemo" />, preview: "p-3 sm:p-8", tabs: true },
+	"message-composer": { node: <Demo name="MessageComposerDemo" />, preview: "p-3 sm:p-8" },
 	testimonial: { node: <Demo name="TestimonialDemo" /> },
 	"stats-strip": { node: <Demo name="StatsStripDemo" /> },
 	"product-card": { node: <Demo name="ProductCardDemo" /> },

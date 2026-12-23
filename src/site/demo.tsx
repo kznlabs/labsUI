@@ -104,6 +104,12 @@ const demos = {
 	MenubarDemo: dynamic(() =>
 		import("@/site/showcase/menu-demos").then((module) => module.MenubarDemo),
 	),
+	MessageComposerDemo: dynamic(() =>
+		import("@/site/showcase/chat-block-demos").then((module) => module.MessageComposerDemo),
+	),
+	MessageListDemo: dynamic(() =>
+		import("@/site/showcase/chat-block-demos").then((module) => module.MessageListDemo),
+	),
 	MeterDemo: dynamic(() =>
 		import("@/site/showcase/native-demos").then((module) => module.MeterDemo),
 	),
