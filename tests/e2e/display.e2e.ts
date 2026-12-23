@@ -206,6 +206,26 @@ test.describe("sidebar trigger", () => {
 	});
 });
 
+test.describe("sidebar rail", () => {
+	only("sidebar");
+	test("Tab skips a hidden group heading", async ({ page }) => {
+		test.skip((page.viewportSize()?.width ?? 0) < 768, "a drawer below md, no rail");
+		await open(page, "components/sidebar");
+
+		const rail = page.locator("aside[data-state]");
+		const before = rail.getByRole("button", { name: "Mod log" });
+
+		await before.focus();
+		await page.keyboard.press("Tab");
+		await expect(rail.getByRole("button", { name: "Channels" })).toBeFocused();
+
+		await page.getByRole("button", { name: "Collapse sidebar" }).click();
+		await before.focus();
+		await page.keyboard.press("Tab");
+		await expect(rail.getByRole("button", { name: "general" })).toBeFocused();
+	});
+});
+
 test.describe("moving text", () => {
 	only("text-swap", "typewriter", "terminal", "quote");
 	test("text swap holds still under reduced motion", async ({ page }) => {
