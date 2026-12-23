@@ -112,7 +112,8 @@ export function DatePicker(allProps: DatePickerProps) {
 		value instanceof Date
 			? fmt.format(value)
 			: span?.from && span.to
-				? fmt.formatRange(span.from, span.to)
+				? // Two plain dates, not formatRange: its spacing differs between ICU versions, so server and browser would disagree.
+					`${fmt.format(span.from)} – ${fmt.format(span.to)}`
 				: span?.from
 					? `${fmt.format(span.from)} – …`
 					: null;
