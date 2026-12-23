@@ -1,7 +1,7 @@
 "use client";
 
 import { Home, Settings } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Hero } from "@/components/blocks/hero";
 import { Newsletter } from "@/components/blocks/newsletter";
 import { SiteFooter } from "@/components/blocks/site-footer";
@@ -12,6 +12,7 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { CodePanel } from "@/components/ui/code";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
@@ -35,6 +36,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Prose } from "@/components/ui/prose";
 import { Quote } from "@/components/ui/quote";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { SearchInput } from "@/components/ui/search-input";
 import { Sidebar, SidebarLayout, SidebarTrigger } from "@/components/ui/sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -51,6 +53,7 @@ export default function DisplayProbe() {
 	const [query, setQuery] = useState("");
 	const [footerHref, setFooterHref] = useState("");
 	const [picked, setPicked] = useState("");
+	const viewport = useRef<HTMLDivElement>(null);
 	const [lines, setLines] = useState(
 		Array.from({ length: 30 }, (_, i) => ({
 			id: String(i),
@@ -92,6 +95,12 @@ export default function DisplayProbe() {
 				</p>
 
 				<SidebarTrigger />
+
+				<ScrollArea viewportRef={viewport} aria-label="Ref log" className="h-20">
+					<div className="h-96">Tall content</div>
+				</ScrollArea>
+
+				<Button onClick={() => viewport.current?.scrollTo({ top: 100 })}>Scroll the log</Button>
 
 				<Accordion type="single" collapsible>
 					<AccordionItem value="a">
