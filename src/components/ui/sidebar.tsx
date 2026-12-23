@@ -22,22 +22,30 @@ import { useControllableState } from "@/lib/use-controllable-state";
 import { useHotkey } from "@/lib/use-hotkey";
 import { cn, spring } from "@/lib/utils";
 
-type SidebarCtx = {
+export type SidebarState = {
+	/** The icon rail shows. Always false below md, where the sidebar is a drawer. */
 	collapsed: boolean;
+	/** Folds to the rail or back; does nothing to the drawer. */
 	setCollapsed: (collapsed: boolean) => void;
-	/** Below md the sidebar is a drawer; `collapsed` is then always false. */
+	/** Below md: the sidebar is a drawer. */
 	mobile: boolean;
+	/** The drawer is open. */
 	openMobile: boolean;
+	/** Opens or closes the drawer, e.g. after a button in `header`. */
 	setOpenMobile: (open: boolean) => void;
+	/** What the trigger and the shortcut do: the drawer below md, else the rail. */
+	toggle: () => void;
+	/** ⌘B / Ctrl+B is on. */
 	shortcut: boolean;
 };
 
-const SidebarContext = createContext<SidebarCtx | null>(null);
+const SidebarContext = createContext<SidebarState | null>(null);
 
-function useSidebar() {
+/** The sidebar's state, for your own trigger or a button in its header. Works inside SidebarLayout. */
+export function useSidebar() {
 	const ctx = use(SidebarContext);
 
-	if (!ctx) throw new Error("Sidebar and SidebarTrigger must be used inside <SidebarLayout>");
+	if (!ctx) throw new Error("Sidebar parts and useSidebar() must be used inside <SidebarLayout>");
 
 	return ctx;
 }
@@ -72,13 +80,21 @@ export function SidebarLayout({
 	);
 	// Below md it's a drawer: the toggle opens it instead of collapsing the rail.
 	const collapsed = !mobile && stored;
-	const setCollapsed = (next: boolean) => (mobile ? setOpenMobile(!openMobile) : setStored(next));
+	const toggle = () => (mobile ? setOpenMobile(!openMobile) : setStored(!stored));
 
-	useHotkey(shortcut && "mod+b", () => setCollapsed(!collapsed), { skipInFields: true });
+	useHotkey(shortcut && "mod+b", toggle, { skipInFields: true });
 
 	return (
 		<SidebarContext
-			value={{ collapsed, setCollapsed, mobile, openMobile, setOpenMobile, shortcut }}
+			value={{
+				collapsed,
+				setCollapsed: setStored,
+				mobile,
+				openMobile,
+				setOpenMobile,
+				toggle,
+				shortcut,
+			}}
 		>
 			<div className={cn("flex min-h-0 w-full", className)} {...props}>
 				{children}
@@ -109,6 +125,10 @@ export type SidebarGroup = {
 	collapsible?: boolean;
 	/** With `collapsible`: start folded when false. */
 	defaultOpen?: boolean;
+	/** With `collapsible`: controlled state, to fold all groups at once or remember them. Pair with `onOpenChange`. */
+	open?: boolean;
+	/** Called when the heading folds or unfolds the group. */
+	onOpenChange?: (open: boolean) => void;
 };
 
 type SidebarProps = {
@@ -171,8 +191,13 @@ export function Sidebar({
 			<div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden p-2">
 				{groups.map((group, i) =>
 					group.collapsible && group.label ? (
-						// biome-ignore lint/suspicious/noArrayIndexKey: groups are positional and have no ids
-						<Collapsible key={i} defaultOpen={group.defaultOpen ?? true}>
+						<Collapsible
+							// biome-ignore lint/suspicious/noArrayIndexKey: groups are positional and have no ids
+							key={i}
+							open={group.open}
+							defaultOpen={group.defaultOpen ?? true}
+							onOpenChange={group.onOpenChange}
+						>
 							{/* Invisible in the rail: no Tab stop, but it still names the group. */}
 							<CollapsibleTrigger
 								tabIndex={collapsed ? -1 : undefined}
@@ -296,22 +321,33 @@ function Entry({
 	);
 }
 
-export function SidebarTrigger({ className }: { className?: string }) {
-	const { collapsed, setCollapsed, mobile, openMobile, shortcut } = useSidebar();
+type SidebarTriggerProps = {
+	/** Replaces the panel icon. */
+	icon?: ReactNode;
+	/** Visible text next to the icon, e.g. "Chats"; it also names the button. */
+	children?: ReactNode;
+	className?: string;
+};
+
+/** Button that folds the sidebar to its rail, or opens the drawer below md. */
+export function SidebarTrigger({ icon, children, className }: SidebarTriggerProps) {
+	const { collapsed, toggle, mobile, openMobile, shortcut } = useSidebar();
 	const mac = useIsMac();
 	const expanded = mobile ? openMobile : !collapsed;
 
 	const button = (
 		<Button
 			variant="ghost"
-			size="icon"
-			aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+			size={children ? "sm" : "icon"}
+			aria-label={children ? undefined : expanded ? "Collapse sidebar" : "Expand sidebar"}
 			aria-expanded={expanded}
 			aria-keyshortcuts={shortcut ? (mac ? "Meta+B" : "Control+B") : undefined}
-			onClick={() => setCollapsed(!collapsed)}
-			className={cn("size-8", className)}
+			onClick={toggle}
+			className={cn(!children && "size-8", className)}
 		>
-			<PanelLeft aria-hidden="true" />
+			{icon ?? <PanelLeft aria-hidden="true" />}
+
+			{children}
 		</Button>
 	);
 

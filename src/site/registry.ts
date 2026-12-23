@@ -245,7 +245,7 @@ export const registry: Entry[] = [
 		name: "Sidebar",
 		file: "sidebar.tsx",
 		description:
-			"App navigation from data: header, groups (optionally foldable), badges and pinned footer entries. Collapses to an icon rail on a spring (⌘B / Ctrl+B) with labels kept for assistive tech; below md it is a left drawer.",
+			'App navigation from data: header, groups (optionally foldable), badges and pinned footer entries. Collapses to an icon rail on a spring (⌘B / Ctrl+B) with labels kept for assistive tech; below md it is a left drawer. Groups can be controlled, for a "Collapse all" button or to remember them, the trigger takes its own icon and text, and `useSidebar()` drives it from your own controls.',
 		usage: `<SidebarLayout><Sidebar groups={[{ label: "Server", items: [{ label: "Home", href: "/", icon: <Home /> }] }]} current="/" /><main><SidebarTrigger />…</main></SidebarLayout>`,
 	},
 	{
