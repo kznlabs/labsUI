@@ -1,4 +1,4 @@
-import cli from "../../packages/cli/package.json";
+import cli from "../../packages/cli/package.json" with { type: "json" };
 
 /** Sub-path the site is served under: "/labsUI" on GitHub Pages, "" locally. Set at build time. */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
