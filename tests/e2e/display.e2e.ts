@@ -206,6 +206,28 @@ test.describe("sidebar trigger", () => {
 	});
 });
 
+test.describe("sidebar labels", () => {
+	only("sidebar");
+	test("group arrows line up, a cut label shows its text on hover", async ({ page }) => {
+		test.skip((page.viewportSize()?.width ?? 0) < 768, "a drawer below md");
+		await open(page, "e2e/display");
+
+		const sidebar = page.locator("aside[data-state]");
+		const arrow = async (name: string) =>
+			(await sidebar.getByRole("button", { name }).locator("svg").boundingBox())?.x;
+
+		expect(await arrow("Short")).toBe(await arrow("A group heading"));
+
+		const cut = sidebar.getByText("An item label too long");
+		const fits = sidebar.getByText("Fits");
+
+		await cut.hover();
+		await expect(cut).toHaveAttribute("title", "An item label too long for the sidebar");
+		await fits.hover();
+		await expect(fits).not.toHaveAttribute("title", /./);
+	});
+});
+
 test.describe("sidebar rail", () => {
 	only("sidebar");
 	test("Tab skips a hidden group heading", async ({ page }) => {
