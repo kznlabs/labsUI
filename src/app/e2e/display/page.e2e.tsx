@@ -122,6 +122,14 @@ export default function DisplayProbe() {
 					<CollapsibleContent>Collapsible closed content</CollapsibleContent>
 				</Collapsible>
 
+				<Collapsible>
+					<CollapsibleTrigger>Heavy</CollapsibleTrigger>
+
+					<CollapsibleContent lazy>
+						<p data-probe="lazy">Mounted on first open</p>
+					</CollapsibleContent>
+				</Collapsible>
+
 				<Tabs defaultValue="a">
 					<TabsList aria-label="Views">
 						<TabsTrigger value="a">First</TabsTrigger>

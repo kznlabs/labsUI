@@ -174,6 +174,23 @@ test.describe("hero", () => {
 	});
 });
 
+test.describe("collapsible", () => {
+	only("collapsible");
+	test("lazy content mounts on first open and stays", async ({ page }) => {
+		await open(page, "e2e/display");
+
+		const trigger = page.getByRole("button", { name: "Heavy" });
+		const content = page.locator("[data-probe=lazy]");
+
+		await expect(content).toHaveCount(0);
+		await trigger.click();
+		await expect(content).toBeVisible();
+		await trigger.click();
+		await expect(trigger).toHaveAttribute("aria-expanded", "false");
+		await expect(content).toHaveCount(1);
+	});
+});
+
 test.describe("sidebar shortcut", () => {
 	only("sidebar");
 	test("mod+B toggles the rail, but not while typing in a field", async ({ page }) => {

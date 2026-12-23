@@ -208,7 +208,7 @@ export const registry: Entry[] = [
 		name: "Collapsible",
 		file: "collapsible.tsx",
 		description:
-			"A single show/hide region with a spring height animation and rotating chevron. Controlled or uncontrolled; closed content stays in the DOM for SEO.",
+			"A single show/hide region with a spring height animation and rotating chevron. Controlled or uncontrolled; closed content stays in the DOM for SEO, or mounts on first open with `lazy`.",
 		usage: `<Collapsible><CollapsibleTrigger>Show more</CollapsibleTrigger><CollapsibleContent>…</CollapsibleContent></Collapsible>`,
 	},
 	{

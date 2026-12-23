@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
-import { type ComponentProps, createContext, type ReactNode, use, useId } from "react";
+import { type ComponentProps, createContext, type ReactNode, use, useId, useState } from "react";
 import { useControllableState } from "@/lib/use-controllable-state";
 import { cn, spring } from "@/lib/utils";
 
@@ -95,16 +95,22 @@ export function CollapsibleTrigger({
 	);
 }
 
-/** Stays mounted when closed (inert, height 0) so content remains crawlable. */
+/** Stays mounted when closed (inert, height 0) so content remains crawlable; `lazy` opts out. */
 export function CollapsibleContent({
+	lazy = false,
 	className,
 	children,
 }: {
+	/** Mount the content on first open, for heavy content that needn't be in the HTML. It stays mounted after. */
+	lazy?: boolean;
 	className?: string;
-	/** Content that springs open; stays in the HTML while closed. */
+	/** Content that springs open; stays in the HTML while closed, unless `lazy`. */
 	children: ReactNode;
 }) {
 	const { open, id } = useCollapsible();
+	const [opened, setOpened] = useState(open);
+
+	if (open && !opened) setOpened(true);
 
 	return (
 		<motion.div
@@ -117,7 +123,7 @@ export function CollapsibleContent({
 			transition={spring}
 			className="overflow-hidden"
 		>
-			<div className={className}>{children}</div>
+			<div className={className}>{(opened || !lazy) && children}</div>
 		</motion.div>
 	);
 }
