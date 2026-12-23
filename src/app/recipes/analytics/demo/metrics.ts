@@ -39,8 +39,11 @@ const monthLabel = new Intl.DateTimeFormat(store.locale, {
 });
 const longDate = new Intl.DateTimeFormat(store.locale, { ...utc, dateStyle: "medium" });
 
+// Two plain dates, not formatRange: its spacing differs between ICU versions, so server and browser disagreed.
 export const formatSpan = (span: Span) =>
-	longDate.formatRange(days[span.from].date, days[span.to].date);
+	span.from === span.to
+		? longDate.format(days[span.from].date)
+		: `${longDate.format(days[span.from].date)} – ${longDate.format(days[span.to].date)}`;
 
 export const isoDay = (index: number) => new Date(days[index].date).toISOString().slice(0, 10);
 

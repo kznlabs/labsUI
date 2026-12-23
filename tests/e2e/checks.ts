@@ -34,7 +34,10 @@ const INTERACTIVE =
 
 /** Every visible control receives a click at its center, not an overlay or a neighbour. */
 export async function clickable(page: Page) {
-	const covered = await page.evaluate((selector) => {
+	const covered = await page.evaluate(async (selector) => {
+		const reaches = (candidate: Element, hit: Element | null) =>
+			!!hit &&
+			(candidate === hit || candidate.contains(hit) || hit.closest("label")?.control === candidate);
 		const name = (element: Element) =>
 			`${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ""} "${(element.getAttribute("aria-label") ?? element.textContent ?? "").trim().slice(0, 30)}"`;
 		const out: string[] = [];
@@ -68,16 +71,16 @@ export async function clickable(page: Page) {
 			// Clipped away (closed accordion, folded code) or visually hidden: not meant to be hit.
 			if (right - left < 4 || bottom - top < 4) continue;
 
-			const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+			// A rising Reveal may still be on its way over the control: look again for up to a second of frames.
+			let hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
 
-			if (
-				!hit ||
-				candidate === hit ||
-				candidate.contains(hit) ||
-				hit.closest("label")?.control === candidate
-			)
-				continue;
-			out.push(`${name(candidate)} is covered by ${name(hit)}`);
+			for (let frame = 0; frame < 60 && !reaches(candidate, hit); frame++) {
+				await new Promise((resolve) => requestAnimationFrame(resolve));
+				hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+			}
+
+			if (reaches(candidate, hit)) continue;
+			out.push(`${name(candidate)} is covered by ${hit ? name(hit) : "nothing"}`);
 		}
 
 		scrollTo(0, 0);
