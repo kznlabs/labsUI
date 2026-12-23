@@ -1,5 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
+  - name: Question
+    url: https://github.com/kznlabs/labsUI/discussions/categories/q-a
+    about: Ask how to use a component, the CLI or the MCP server.
   - name: Security vulnerability
     url: https://github.com/kznlabs/labsUI/security/advisories/new
     about: Report it privately, not in a public issue.

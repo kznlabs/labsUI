@@ -5,6 +5,7 @@ agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Before you start
 
+- **Question or rough idea:** start a [discussion][discussions].
 - **Bug:** search the [issues][issues], then open one with a reproduction.
 - **New component or a change in behavior:** open an issue first, so we agree on
   the API before you write it.
@@ -85,4 +86,5 @@ and following [Semantic Versioning](https://semver.org). Before 1.0, a minor
 release can contain breaking changes. Maintainers publish releases; leave version
 numbers out of your pull request.
 
+[discussions]: https://github.com/kznlabs/labsUI/discussions
 [issues]: https://github.com/kznlabs/labsUI/issues
