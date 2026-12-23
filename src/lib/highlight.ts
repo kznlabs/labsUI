@@ -3,10 +3,22 @@ import type { BundledLanguage } from "shiki";
 /** A run of text in one color: `light-dark()` holds both themes, so the page's color scheme picks. */
 export type CodeToken = { content: string; color?: string; fontStyle?: number };
 
+const warned = new Set<string>();
+
+/** Once per cause: a page can hold many blocks. In production too, that's where a strict CSP is. */
+function warnOnce(language: string, error: unknown) {
+	const cause = String(error);
+
+	if (warned.has(cause)) return;
+
+	warned.add(cause);
+	console.warn(`labsUI: highlighting "${language}" failed, the code stays uncolored.`, error);
+}
+
 /**
  * Lines of colored tokens, with Shiki loaded on demand. Runs anywhere: Code calls it in the
  * browser, and a Server Component or a build can call it ahead of time and pass the result as
- * `tokens`, so the browser never loads Shiki. Null for unknown languages. With Next's
+ * `tokens`, so the browser never loads Shiki. Null, with a console warning, for unknown languages. With Next's
  * `cacheComponents`, call it from a `"use cache"` function, or the prerender fails.
  */
 export async function highlightCode(code: string, language: string): Promise<CodeToken[][] | null> {
@@ -41,7 +53,9 @@ export async function highlightCode(code: string, language: string): Promise<Cod
 				};
 			}),
 		);
-	} catch {
+	} catch (error) {
+		warnOnce(language, error);
+
 		return null;
 	}
 }

@@ -1,7 +1,16 @@
 "use client";
 
 import { Copy } from "lucide-react";
-import { type CSSProperties, Fragment, type ReactNode, useEffect, useId, useState } from "react";
+import {
+	type CSSProperties,
+	Fragment,
+	type ReactNode,
+	type RefObject,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -113,11 +122,44 @@ async function tokenize(code: string, language: string) {
 	return lines;
 }
 
+/** Colors are ready before a normal scroll brings the block in. */
+const NEAR = "600px";
+
+/** True once the element has come near the screen, and from then on. */
+function useNear(ref: RefObject<HTMLElement | null>) {
+	const [near, setNear] = useState(false);
+
+	useEffect(() => {
+		if (near || !ref.current) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+			},
+			// scrollMargin does the same inside a scrolling box, where it's supported.
+			{ rootMargin: NEAR, scrollMargin: NEAR },
+		);
+
+		observer.observe(ref.current);
+
+		return () => observer.disconnect();
+	}, [near, ref]);
+
+	return near;
+}
+
+type UseCodeOptions = {
+	/** Whether to load the colors. Formatting doesn't wait: it changes the height. */
+	near: boolean;
+	format?: boolean;
+	tokens?: CodeToken[][];
+};
+
 /**
  * `text` is what gets copied, `lines` is null until ready. Pre-highlighted tokens are used as-is
  * from the first render.
  */
-function useCode(code: string, language: string, format = false, tokens?: CodeToken[][]) {
+function useCode(code: string, language: string, { near, format, tokens }: UseCodeOptions) {
 	const ready = tokens && !format;
 	const [state, setState] = useState<{ text: string; lines: CodeToken[][] | null }>({
 		text: code,
@@ -134,7 +176,7 @@ function useCode(code: string, language: string, format = false, tokens?: CodeTo
 		let alive = true;
 
 		(format ? prettify(code, language) : Promise.resolve(code)).then(async (text) => {
-			const lines = await tokenize(text, language);
+			const lines = near ? await tokenize(text, language) : null;
 
 			if (alive) setState({ text, lines });
 		});
@@ -142,7 +184,7 @@ function useCode(code: string, language: string, format = false, tokens?: CodeTo
 		return () => {
 			alive = false;
 		};
-	}, [code, language, format, tokens, ready]);
+	}, [code, language, format, tokens, ready, near]);
 
 	return state;
 }
@@ -403,11 +445,14 @@ export function Code({
 	className,
 	...annotations
 }: CodeProps) {
-	const { text: code, lines } = useCode(source, language, format, tokens);
+	const box = useRef<HTMLDivElement>(null);
+	const near = useNear(box);
+	const { text: code, lines } = useCode(source, language, { near, format, tokens });
 
 	if (variant === "inline") {
 		return (
 			<div
+				ref={box}
 				className={cn(
 					"flex min-w-0 items-center gap-3 rounded-md bg-muted/50 px-3 py-1.5",
 					className,
@@ -426,6 +471,7 @@ export function Code({
 
 	return (
 		<div
+			ref={box}
 			className={cn(
 				"my-2 overflow-hidden rounded-lg border bg-muted/50 text-foreground",
 				className,
@@ -447,8 +493,15 @@ export function Code({
 }
 
 /** Tokenizes on its own so switching files never flashes the previous file. */
-function FileBody({ code, name, format, tokens, ...annotations }: CodeFile & { format?: boolean }) {
-	const { text, lines } = useCode(code, languageOf(name), format, tokens);
+function FileBody({
+	code,
+	name,
+	near,
+	format,
+	tokens,
+	...annotations
+}: CodeFile & { near: boolean; format?: boolean }) {
+	const { text, lines } = useCode(code, languageOf(name), { near, format, tokens });
 
 	return <CodeLines text={text} lines={lines} {...annotations} />;
 }
@@ -458,14 +511,16 @@ export function CodePanel({ files, format, collapse, className }: CodePanelProps
 	const [active, setActive] = useState(files[0]?.name ?? "");
 	const [expanded, setExpanded] = useState(false);
 	const bodyId = useId();
+	const box = useRef<HTMLDivElement>(null);
+	// The panel, not each file: hidden tabs are colored with it, so switching never flashes.
+	const near = useNear(box);
 	const file = files.find((file) => file.name === active) ?? files[0];
 	// Same cache as the visible body, so copy gives exactly what's shown.
-	const { text: copyText } = useCode(
-		file?.code ?? "",
-		languageOf(file?.name ?? ""),
+	const { text: copyText } = useCode(file?.code ?? "", languageOf(file?.name ?? ""), {
+		near,
 		format,
-		file?.tokens,
-	);
+		tokens: file?.tokens,
+	});
 
 	if (!file) return null;
 
@@ -476,6 +531,7 @@ export function CodePanel({ files, format, collapse, className }: CodePanelProps
 
 	return (
 		<Tabs
+			ref={box}
 			value={file.name}
 			onValueChange={(name) => {
 				setActive(name);
@@ -514,7 +570,7 @@ export function CodePanel({ files, format, collapse, className }: CodePanelProps
 						style={folded ? { maxHeight: `calc(${collapse} * 1.25rem + 0.75rem)` } : undefined}
 						className="w-max min-w-full overflow-y-clip"
 					>
-						<FileBody {...tab} format={format} />
+						<FileBody {...tab} near={near} format={format} />
 					</div>
 				</TabsContent>
 			))}

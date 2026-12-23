@@ -632,7 +632,7 @@ export const registry: Entry[] = [
 		name: "Code",
 		file: "code.tsx",
 		description:
-			"Shiki-highlighted code that follows light and dark through light-dark() token colors, as a block, an inline one-liner or a tabbed file panel. Line numbers (from any start line), tinted lines with an accent bar, <mark>ed words or column ranges, and per-line notes in a tooltip that keyboard users can tab to. Optional Prettier at display time; copy hands out exactly what is shown. Pass `tokens` from `highlightCode()` to highlight on the server; with Next's `cacheComponents`, call it from a `\"use cache\"` function, or the prerender fails. If highlighting can't run, the code stays readable, without colors: a Content Security Policy needs `'wasm-unsafe-eval'` for it, unless you pass `tokens`.",
+			"Shiki-highlighted code that follows light and dark through light-dark() token colors, as a block, an inline one-liner or a tabbed file panel. Line numbers (from any start line), tinted lines with an accent bar, <mark>ed words or column ranges, and per-line notes in a tooltip that keyboard users can tab to. Optional Prettier at display time; copy hands out exactly what is shown. Blocks are colored as they come near the screen. Pass `tokens` from `highlightCode()` to highlight on the server; with Next's `cacheComponents`, call it from a `\"use cache\"` function, or the prerender fails. If highlighting can't run, the code stays readable, without colors, and the console says why: a Content Security Policy needs `'wasm-unsafe-eval'` for it, unless you pass `tokens`.",
 		usage: `<Code code={src} language="ts" lineNumbers highlight={[[8, 13]]} marks={["t.Object"]} notes={{ 2: "Remember to add it: bun add @elysiajs/cors" }} />`,
 	},
 	{
