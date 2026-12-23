@@ -74,6 +74,12 @@ export default function DisplayProbe() {
 				}}
 				groups={[
 					{
+						label: "A group heading long enough to wrap onto two lines",
+						collapsible: true,
+						items: [{ label: "An item label too long for the sidebar", href: "#long" }],
+					},
+					{ label: "Short", collapsible: true, items: [{ label: "Fits", href: "#fits" }] },
+					{
 						label: "Pages",
 						items: [
 							{ label: "Home", href: "#home", icon: <Home /> },

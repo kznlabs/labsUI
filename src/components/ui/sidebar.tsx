@@ -6,6 +6,7 @@ import {
 	type ComponentProps,
 	createContext,
 	type MouseEvent,
+	type PointerEvent,
 	type ReactNode,
 	use,
 	useState,
@@ -176,7 +177,7 @@ export function Sidebar({
 							<CollapsibleTrigger
 								tabIndex={collapsed ? -1 : undefined}
 								className={cn(
-									"px-2.5 pb-1 text-muted-foreground text-xs group-data-[state=collapsed]/sidebar:pointer-events-none",
+									"w-full px-2.5 pb-1 text-muted-foreground text-xs group-data-[state=collapsed]/sidebar:pointer-events-none",
 									fade,
 								)}
 							>
@@ -238,6 +239,11 @@ export function Sidebar({
 	);
 }
 
+/** A label cut by the ellipsis shows its full text on hover. */
+function titleIfCut({ currentTarget: label }: PointerEvent<HTMLElement>) {
+	label.title = label.scrollWidth > label.clientWidth ? (label.textContent ?? "") : "";
+}
+
 function Entry({
 	item,
 	active,
@@ -259,7 +265,9 @@ function Entry({
 		<>
 			{item.icon}
 
-			<span className="min-w-0 flex-1 truncate">{item.label}</span>
+			<span onPointerEnter={titleIfCut} className="min-w-0 flex-1 truncate">
+				{item.label}
+			</span>
 
 			{item.badge != null && (
 				// The row's own color: muted on the current item's tint falls under 4.5:1.
