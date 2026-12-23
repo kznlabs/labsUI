@@ -1704,6 +1704,100 @@ export function RankCards() {
 }`,
 		},
 	],
+	"message-list": [
+		{
+			name: "chat.tsx",
+			code: `"use client";
+
+import { MessageComposer } from "@/components/blocks/message-composer";
+import { MessageList } from "@/components/blocks/message-list";
+import { MessageBubble } from "@/components/ui/message-bubble";
+
+type Message = { id: string; from: "user" | "assistant"; text: string };
+
+type ChatProps = {
+  messages: Message[];
+  replying: boolean;
+  hasOlder: boolean;
+  loadOlder: () => Promise<void>;
+  send: (text: string) => Promise<void>;
+  stop: () => void;
+};
+
+export function Chat({ messages, replying, hasOlder, loadOlder, send, stop }: ChatProps) {
+  const newest = messages.at(-1);
+  const lastSent = messages.findLast((message) => message.from === "user");
+
+  return (
+    <div className="flex h-dvh flex-col gap-3 p-3">
+      <MessageList
+        className="flex-1"
+        hasOlder={hasOlder}
+        onLoadOlder={loadOlder}
+        jumpKey={lastSent?.id}
+        announcement={!replying && newest?.from === "assistant" ? newest.text : undefined}
+      >
+        {messages.map((message) => (
+          <MessageBubble
+            key={message.id}
+            from={message.from}
+            streaming={replying && message === newest && message.from === "assistant"}
+          >
+            {message.text}
+          </MessageBubble>
+        ))}
+      </MessageList>
+
+      <MessageComposer onSend={send} busy={replying} onStop={stop} />
+    </div>
+  );
+}`,
+		},
+	],
+	"message-composer": [
+		{
+			name: "prompt-box.tsx",
+			code: `"use client";
+
+import { useState } from "react";
+import { MessageComposer } from "@/components/blocks/message-composer";
+import { Attachment, AttachmentList } from "@/components/ui/attachment";
+
+export function PromptBox({ send }: { send: (text: string, files: File[]) => Promise<void> }) {
+  const [text, setText] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+
+  return (
+    <MessageComposer
+      placeholder="Write a prompt"
+      sendKey="mod+enter"
+      value={text}
+      onValueChange={setText}
+      canSend={text.trim() !== "" || files.length > 0}
+      onSend={async (message) => {
+        await send(message, files);
+        setFiles([]);
+      }}
+      onFiles={(added) => setFiles((current) => [...current, ...added])}
+    >
+      {files.length > 0 && (
+        <AttachmentList>
+          {files.map((file) => (
+            <Attachment
+              key={file.name}
+              name={file.name}
+              size={file.size}
+              type={file.type}
+              onRemove={() => setFiles((current) => current.filter((item) => item !== file))}
+            />
+          ))}
+        </AttachmentList>
+      )}
+    </MessageComposer>
+  );
+}`,
+		},
+	],
 	testimonial: [
 		{
 			name: "customer-quote.tsx",

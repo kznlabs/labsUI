@@ -163,6 +163,13 @@ docs page `id`; exact props, types and examples are in
   a function of the period; a plan without a price for a period hides.
 - `plan-card`: PlanCard, PlanGrid. Server-safe, no state. `lowestPrice` shows
   only when passed, never a computed percentage.
+- `message-list`: MessageList. Give it a height. Follows the newest message until
+  the reader scrolls up; `onLoadOlder` returns its promise; `jumpKey` is the id
+  of the last sent message. Set `announcement` once a reply is complete, not
+  while it streams.
+- `message-composer`: MessageComposer. `sendKey` is Enter or Ctrl/⌘ Enter; `busy`
+  with `onStop` shows Stop; a rejected `onSend` gives the text back; `canSend`
+  allows files without text. Other props go to the textarea.
 - `testimonial`: Testimonial. Server-safe.
 - `stats-strip`: StatsStrip. Server-safe; Reveal + CountTo.
 - `product-card`: ProductCard. 2+ media become a Carousel; `action` replaces the
