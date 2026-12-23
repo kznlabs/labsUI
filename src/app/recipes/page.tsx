@@ -9,7 +9,7 @@ import { SiteShell } from "@/site/shell";
 
 const title = "Recipes";
 const description =
-	"Prompts for a whole app built with labsUI: a blog, docs, a shop, a comparison page and a portfolio. Each one was run by a coding agent on a fresh Next.js app and checked before it was listed.";
+	"Prompts for a whole app built with labsUI: a blog, documentation, shops, a portfolio, a landing page, an admin panel and a dashboard. Each one was run by a coding agent on a fresh Next.js app and checked before it was listed.";
 const url = `${site.url}/recipes`;
 
 export const metadata: Metadata = {

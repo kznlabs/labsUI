@@ -158,8 +158,8 @@ export const products: Product[] = [
 		description:
 			"A full skirt that moves, a fitted bodice and a border print at the hem. Midi length.",
 		photos: [
-			{ src: photoSrc("1CXI0CSPE5"), pos: "46% 50%" },
-			{ src: photoSrc("1CXI0CSPE5"), pos: "46% 75%", zoom: 1.15 },
+			{ src: photoSrc("E2FDKMBMHI"), pos: "62% 72%" },
+			{ src: photoSrc("E2FDKMBMHI"), pos: "70% 82%", zoom: 1.5 },
 		],
 		goesWith: ["tan-suede-jacket", "felt-hat", "oxford-shoes"],
 	},
@@ -194,7 +194,7 @@ export const products: Product[] = [
 		material: "Organic cotton denim",
 		description: "A straight leg in a mid-weight denim, cut to sit just above the hip.",
 		photos: [
-			{ src: photoSrc("WTLBU65VI8"), pos: "100% 10%", zoom: 1.15 },
+			{ src: photoSrc("BCRQWOTPWM"), pos: "100% 10%", zoom: 1.15 },
 			{ src: photoSrc("0369993BB5"), pos: "42% 55%" },
 		],
 		goesWith: ["oat-cable-knit", "striped-linen-shirt", "tan-suede-jacket"],
@@ -245,7 +245,7 @@ export const products: Product[] = [
 		material: "Wool felt, grosgrain band",
 		description: "A soft-brimmed hat that holds its shape. One size, with an inner band to adjust.",
 		photos: [
-			{ src: photoSrc("WTLBU65VI8"), pos: "20% 0%" },
+			{ src: photoSrc("AWETGB1PS6"), pos: "20% 0%" },
 			{ src: photoSrc("1U68PK9DJ0"), pos: "100% 75%" },
 		],
 		goesWith: ["tan-suede-jacket", "camel-cardigan", "striped-linen-shirt"],

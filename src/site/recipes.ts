@@ -327,7 +327,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 			},
 			{
 				title: "A discount is against the 30-day low",
-				body: "Compute the lowest price of the 30 days before today from the same history rows the Chart draws, show a discount only when today's price is under it, and strike through that low, not a list price. A product whose price was raised and cut back then correctly shows none.",
+				body: "Compute the lowest price of the 30 days before today from the product's daily price rows, show it as one plain line (no price chart), show a discount only when today's price is under it, and strike through that low, not a list price. A product whose price was raised and cut back then correctly shows none.",
 			},
 			{
 				title: "One question per step",

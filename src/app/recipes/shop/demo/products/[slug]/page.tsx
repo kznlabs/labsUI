@@ -59,9 +59,7 @@ export default async function ProductPage({ params }: Props) {
 
 				<div className="lg:py-10">
 					<div className="lg:sticky lg:top-36">
-						<Reveal delay={0.1} y={28}>
-							<ProductPanel product={product} />
-						</Reveal>
+						<ProductPanel product={product} />
 					</div>
 				</div>
 			</div>

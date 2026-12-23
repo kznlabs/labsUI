@@ -22,14 +22,14 @@ import { docsHref, docsPath, type Group, type Tab } from "./content";
 import { LangSwitch } from "./lang";
 
 const icons = {
-	rocket: <Rocket />,
-	layers: <Layers />,
-	server: <Server />,
-	box: <Box />,
-	route: <Route />,
-	braces: <Braces />,
-	puzzle: <Puzzle />,
-	hammer: <Hammer />,
+	rocket: Rocket,
+	layers: Layers,
+	server: Server,
+	box: Box,
+	route: Route,
+	braces: Braces,
+	puzzle: Puzzle,
+	hammer: Hammer,
 };
 
 export type NavPage = { tab: Tab; slug: string; group: string; title: string };
@@ -62,17 +62,24 @@ export function DocsShell({ tabs, groups, pages, search, children }: Props) {
 	useHotkey("2", () => router.push(docsPath(tabs[1].first)));
 	useHotkey("3", () => router.push(docsPath(tabs[2].first)));
 
+	// The sidebar has no icon slot on a group heading, so each page carries its group's icon.
 	const sidebarGroups = groups
 		.filter((group) => group.tab === tab.id)
-		.map((group) => ({
-			label: group.label,
-			icon: icons[group.icon],
-			iconClassName: group.tone,
-			collapsible: true,
-			items: pages
-				.filter((page) => page.tab === group.tab && page.group === group.id)
-				.map((page) => ({ label: page.title, href: docsHref(`/${page.tab}/${page.slug}`) })),
-		}));
+		.map((group) => {
+			const Icon = icons[group.icon];
+
+			return {
+				label: group.label,
+				collapsible: true,
+				items: pages
+					.filter((page) => page.tab === group.tab && page.group === group.id)
+					.map((page) => ({
+						label: page.title,
+						href: docsHref(`/${page.tab}/${page.slug}`),
+						icon: <Icon className={group.tone} aria-hidden />,
+					})),
+			};
+		});
 
 	const go = (path: string) => {
 		setSearching(false);

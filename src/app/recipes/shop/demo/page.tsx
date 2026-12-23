@@ -60,8 +60,8 @@ export default function Home() {
 			</section>
 
 			<section className="grid gap-10 px-4 py-28 sm:px-6 md:grid-cols-12 md:py-40">
-				<Reveal y={36}>
-					<p className="shop-display text-3xl leading-snug md:col-span-6 md:col-start-5 md:text-4xl">
+				<Reveal y={36} className="md:col-span-6 md:col-start-5">
+					<p className="shop-display text-3xl leading-snug md:text-4xl">
 						Suede that softens, knits that hold their shape, linen that is meant to crease. We chose
 						the cold months for what they ask of clothes: to be worn every day, and to look better
 						for it.

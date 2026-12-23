@@ -163,6 +163,7 @@ export function StatusDemo() {
 					setIncidents((previous) =>
 						previous.map((incident) =>
 							incident.id === id &&
+							incident.open &&
 							incident.updates.every((update) => update.state !== "Identified")
 								? {
 										...incident,

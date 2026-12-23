@@ -9,9 +9,10 @@
  * The run's own files are put back after the build. Two things differ from the agent's setup, both
  * needed for a static export: Tailwind goes through PostCSS (the agent's Turbopack loader needs a
  * `node` binary on PATH), and Cache Components stay off (they can't be exported), so a `"use cache"`
- * directive is dropped for the build.
+ * directive is dropped for the build. A plain `<img src="/photos/…">` skips `basePath`, so the copy
+ * gets that prefix added to its `/photos/` paths, or the photos would load from the domain root.
  */
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.env.PROMPT_ROUND ?? "C:/Microsoft/kzn/prompt-round";
@@ -48,6 +49,21 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 `;
+}
+
+/** Adds the run's base path to quoted root paths under `/photos/` in the exported text files. */
+function prefixPhotos(dir: string, id: string) {
+	const prefix = `/labsUI/recipes/raw/${id}`;
+
+	for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+		if (!entry.isFile() || !/\.(html|txt|js|css)$/.test(entry.name)) continue;
+
+		const file = join(entry.parentPath, entry.name);
+		const source = readFileSync(file, "utf8");
+		const result = source.replace(/(["'(])\/photos\//g, `$1${prefix}/photos/`);
+
+		if (result !== source) writeFileSync(file, result);
+	}
 }
 
 async function build(run: (typeof runs)[number]) {
@@ -90,6 +106,7 @@ async function build(run: (typeof runs)[number]) {
 
 		rmSync(target, { recursive: true, force: true });
 		cpSync(join(dir, "out"), target, { recursive: true });
+		prefixPhotos(target, run.id);
 	} finally {
 		files.forEach((file, index) => {
 			const backup = backups[index];

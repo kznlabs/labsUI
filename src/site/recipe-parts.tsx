@@ -82,6 +82,10 @@ export function OpenDemo({ id, group }: { id: string; group: "post" | "shot" }) 
 function rawRun(id: string): RawRun | undefined {
 	const stats = (rawRuns as Record<string, { costUsd: number; seconds: number }>)[id];
 
+	// The run's build has `/labsUI/recipes/raw/<id>` baked in as its base path, so it only works in
+	// the static export; without that base path (`bun dev`) the frame would load without its files.
+	if (!process.env.NEXT_PUBLIC_BASE_PATH) return;
+
 	if (!stats || !existsSync(join(process.cwd(), "public/recipes/raw", id, "index.html"))) return;
 
 	return { src: withBase(`/recipes/raw/${id}/`), costUsd: stats.costUsd, seconds: stats.seconds };
