@@ -120,7 +120,8 @@ docs page `id`; exact props, types and examples are in
 - `code`: Code, CodePanel. `format` = Prettier defaults at display, lazy-loaded;
   `tokens` from `highlightCode()` (`@/lib/highlight`, server or build) keep Shiki
   out of the browser (in a `"use cache"` function under Next's
-  `cacheComponents`); line refs are the shown numbers.
+  `cacheComponents`); line refs are the shown numbers. Without `tokens`, colors
+  come when the block nears the screen; a failure warns once in the console.
 - `terminal`: Terminal. `typing` = install snippet; `log` = live, follows bottom.
 - `timeline`: Timeline, TimelineItem. Server-safe.
 
