@@ -1,0 +1,26 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check Conventional Commits format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|refactor|perf|style|test|build|ci|chore|revert)(\([A-Za-z0-9 _./,-]+\))?!?: [^ ].*$'
+          if [[ ! $TITLE =~ $pattern ]]; then
+            echo "::error::Use 'type(scope): subject', e.g. 'fix(Dialog): return focus on close'. See CONTRIBUTING.md."
+            exit 1
+          fi
