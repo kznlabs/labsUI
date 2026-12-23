@@ -108,6 +108,13 @@ export default function DisplayProbe() {
 
 				<Button onClick={() => viewport.current?.scrollTo({ top: 100 })}>Scroll the log</Button>
 
+				<Button
+					className="justify-self-start"
+					onClick={() => new Promise((resolve) => setTimeout(resolve, 400))}
+				>
+					Save the async way
+				</Button>
+
 				<Accordion type="single" collapsible>
 					<AccordionItem value="a">
 						<AccordionTrigger>Accordion question</AccordionTrigger>
