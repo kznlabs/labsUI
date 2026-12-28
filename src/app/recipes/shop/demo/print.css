@@ -51,6 +51,12 @@ html.shop-print {
 	scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	html.shop-print {
+		scroll-behavior: auto;
+	}
+}
+
 .shop-display {
 	font-family: var(--font-display), Georgia, serif;
 	font-weight: 400;

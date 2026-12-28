@@ -81,6 +81,12 @@ html.game-shop {
 	scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	html.game-shop {
+		scroll-behavior: auto;
+	}
+}
+
 @keyframes game-feed-in {
 	from {
 		transform: translateY(-12px);
