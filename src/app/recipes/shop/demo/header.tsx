@@ -38,7 +38,8 @@ export function Header({ overHero = false }: { overHero?: boolean }) {
 	}, []);
 
 	const link = "shop-caps py-2 hover:underline underline-offset-8 decoration-1";
-	const sale = solid ? "text-destructive-ink" : "text-[oklch(0.82_0.14_28)]";
+	// White like the rest over the photo: no tint stays readable on every part of it.
+	const sale = solid && "text-destructive-ink";
 
 	return (
 		<header

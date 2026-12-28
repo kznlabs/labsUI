@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: Props) {
 				]}
 			/>
 
-			<div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+			<div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
 				<div className="overflow-hidden rounded-xl border bg-muted">
 					{/* biome-ignore lint/performance/noImgElement: the static export has no image optimizer */}
 					<img
@@ -99,7 +99,11 @@ export default async function ProductPage({ params }: Props) {
 						{product.slug === "aero-14" && (
 							<AppLink
 								href={storeHref("/configure/aero-14")}
-								className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}
+								className={buttonVariants({
+									variant: "outline",
+									size: "lg",
+									className: "h-auto min-h-10 w-full whitespace-normal py-2 text-center",
+								})}
 							>
 								<SlidersHorizontal aria-hidden /> Configure size, chip, memory and storage
 							</AppLink>
