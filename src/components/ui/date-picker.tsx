@@ -99,15 +99,19 @@ export function DatePicker(allProps: DatePickerProps) {
 	);
 
 	useFormReset(anchor, () => {
+		setDraft(null);
 		setValue(defaultValue ?? null);
 		setInvalid(false);
 	});
+
+	// A range with only its start stays here: the value and its callback get both ends or nothing.
+	const [draft, setDraft] = useState<DateRange | null>(null);
 
 	// Remount on a preset so the grid jumps to that month.
 	const [shown, setShown] = useState(0);
 
 	const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
-	const span = range && value && !(value instanceof Date) ? value : null;
+	const span = range ? (draft ?? (value && !(value instanceof Date) ? value : null)) : null;
 	const label =
 		value instanceof Date
 			? fmt.format(value)
@@ -125,15 +129,24 @@ export function DatePicker(allProps: DatePickerProps) {
 				: "";
 
 	const commit = (value: Date | DateRange) => {
+		if (!(value instanceof Date) && !(value.from && value.to)) return setDraft(value);
+
+		setDraft(null);
 		setValue(value);
-		if (value instanceof Date || (value.from && value.to)) setOpen(false);
+		setOpen(false);
 	};
 
 	const shared = { min, max, isDisabled, weekStartsOn, locale, autoFocus: true };
 
 	return (
 		<>
-			<Popover open={open} onOpenChange={setOpen}>
+			<Popover
+				open={open}
+				onOpenChange={(open) => {
+					setOpen(open);
+					if (!open) setDraft(null);
+				}}
+			>
 				<PopoverTrigger
 					ref={anchor}
 					variant="outline"

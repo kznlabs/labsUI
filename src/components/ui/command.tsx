@@ -103,7 +103,7 @@ export function Command({
 		if (next) {
 			event.preventDefault();
 			setActive(next.dataset.value ?? "");
-		} else if (event.key === "Enter" && i >= 0) {
+		} else if (event.key === "Enter" && i >= 0 && !event.nativeEvent.isComposing) {
 			event.preventDefault();
 			options[i]?.click();
 		}

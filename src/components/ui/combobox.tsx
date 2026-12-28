@@ -178,6 +178,7 @@ export function Combobox(allProps: ComboboxProps) {
 	});
 
 	const onKey = (event: KeyboardEvent<HTMLInputElement>) => {
+		if (event.nativeEvent.isComposing) return;
 		if (multiple && !query && keys.fromInput(event)) return setOpen(false);
 
 		const i = enabled.findIndex((option) => option.value === current);
@@ -205,6 +206,9 @@ export function Combobox(allProps: ComboboxProps) {
 			setQuery("");
 		} else if (event.key === "Backspace" && multiple && !query && values.length) {
 			commit(values.slice(0, -1));
+		} else if (!multiple && !open && event.key.length === 1 && !event.ctrlKey && !event.metaKey) {
+			// The input still shows the pick: the new search replaces it.
+			event.currentTarget.select();
 		}
 	};
 

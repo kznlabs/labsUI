@@ -256,7 +256,9 @@ export function TagInput({
 				onChange={(event) => setDraft(event.target.value)}
 				onKeyDown={(event) => {
 					onKeyDown?.(event);
-					if (event.defaultPrevented || keys.fromInput(event)) return;
+					// Enter while an input method is composing only confirms the text.
+					if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+					if (keys.fromInput(event)) return;
 
 					if (event.key === "Enter" || separators.includes(event.key)) {
 						// Enter with an empty draft still submits the form.

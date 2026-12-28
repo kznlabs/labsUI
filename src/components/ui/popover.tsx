@@ -106,14 +106,16 @@ export function PopoverContent({
 }) {
 	const { open, setOpen, trigger, id } = usePopover();
 	const panel = useRef<HTMLDivElement>(null);
-	const pos = useAnchor(open, trigger, panel, { align, side, offset: 8 });
 	const mounted = useMounted();
+	// Open from the start: the panel only exists after hydration.
+	const shown = open && mounted;
+	const pos = useAnchor(shown, trigger, panel, { align, side, offset: 8 });
 	const close = useEffectEvent(() => setOpen(false));
 
-	useDismiss(open, [panel, trigger], () => setOpen(false));
+	useDismiss(shown, [panel, trigger], () => setOpen(false));
 
 	useEffect(() => {
-		if (!open) return;
+		if (!shown) return;
 
 		const node = panel.current;
 
@@ -130,7 +132,7 @@ export function PopoverContent({
 		node?.addEventListener("focusout", focusOut);
 
 		return () => node?.removeEventListener("focusout", focusOut);
-	}, [open, trigger]);
+	}, [shown, trigger]);
 
 	if (!mounted) return null;
 

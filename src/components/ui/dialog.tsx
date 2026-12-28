@@ -107,12 +107,14 @@ const stack: HTMLElement[] = [];
 export function useModal() {
 	const { open, setOpen } = useDialog();
 	const ref = useRef<HTMLDivElement>(null);
+	// The panel portals in after hydration, so an overlay open from the start waits for it.
+	const mounted = useMounted();
 	// Effect event, not a dep: an inline onOpenChange would restore and re-grab focus on every parent
 	// render.
 	const close = useEffectEvent(() => setOpen(false));
 
 	useEffect(() => {
-		if (!open) return;
+		if (!open || !mounted) return;
 
 		const node = ref.current;
 
@@ -155,7 +157,7 @@ export function useModal() {
 			html.style.overflow = overflow;
 			prev?.focus();
 		};
-	}, [open]);
+	}, [open, mounted]);
 
 	return ref;
 }

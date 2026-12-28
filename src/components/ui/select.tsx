@@ -157,7 +157,8 @@ export function Select(allProps: SelectProps) {
 			return hide();
 		}
 
-		if (event.key === "Tab") return setOpen(false);
+		// The list sits at the end of body: focus moves on from the trigger.
+		if (event.key === "Tab") return hide();
 		if (event.key.length === 1 && /\S/.test(event.key))
 			setActive(typeahead(event.key, active)?.value ?? active);
 	};

@@ -27,6 +27,24 @@ export function useHoverOpen({
 
 	useEffect(() => () => clearTimeout(timer.current), []);
 
+	// Capture and preventDefault: Esc dismisses the hover panel (WCAG 1.4.13), not the dialog under it.
+	useEffect(() => {
+		if (!open) return;
+
+		const onKey = (event: KeyboardEvent) => {
+			if (event.key !== "Escape") return;
+
+			event.preventDefault();
+			clearTimeout(timer.current);
+			setOpen(false);
+			onCloseRef.current?.();
+		};
+
+		document.addEventListener("keydown", onKey, true);
+
+		return () => document.removeEventListener("keydown", onKey, true);
+	}, [open]);
+
 	const schedule = (next: boolean, delay: number) => {
 		clearTimeout(timer.current);
 

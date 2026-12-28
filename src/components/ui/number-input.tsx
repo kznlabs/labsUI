@@ -2,6 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
+import { useFieldControl } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
 import { useFormReset } from "@/lib/form-value";
@@ -40,9 +41,11 @@ export function NumberInput({
 	max,
 	step = 1,
 	className,
-	disabled,
+	disabled: disabledProp,
+	onBlur,
 	...props
 }: NumberInputProps) {
+	const { disabled } = useFieldControl({ disabled: disabledProp });
 	const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange);
 	// Raw text while typing so the field can be cleared and retyped; null = show the value.
 	const [draft, setDraft] = useState<string | null>(null);
@@ -98,7 +101,8 @@ export function NumberInput({
 						setValue(round(event.target.valueAsNumber));
 					}
 				}}
-				onBlur={() => {
+				onBlur={(event) => {
+					onBlur?.(event);
 					setDraft(null);
 					set(value);
 				}}

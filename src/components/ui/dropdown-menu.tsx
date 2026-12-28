@@ -138,18 +138,20 @@ export function DropdownMenuContent({
 }) {
 	const { open, close, focus, trigger, anchor, id } = useMenu();
 	const menu = useRef<HTMLDivElement>(null);
-	const pos = useAnchor(open, anchor ?? trigger, menu, { align, offset: anchor ? 2 : 6 });
 	const mounted = useMounted();
+	// Open from the start: the menu only exists after hydration.
+	const shown = open && mounted;
+	const pos = useAnchor(shown, anchor ?? trigger, menu, { align, offset: anchor ? 2 : 6 });
 
-	useDismiss(open, [menu, trigger], () => close(false));
+	useDismiss(shown, [menu, trigger], () => close(false));
 
 	useEffect(() => {
-		if (!open) return;
+		if (!shown) return;
 
 		const items = [...(menu.current?.querySelectorAll<HTMLElement>(ITEMS) ?? [])];
 
 		(focus === "first" ? items[0] : focus === "last" ? items.at(-1) : menu.current)?.focus();
-	}, [open, focus]);
+	}, [shown, focus]);
 
 	const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		const items = [...(menu.current?.querySelectorAll<HTMLElement>(ITEMS) ?? [])];

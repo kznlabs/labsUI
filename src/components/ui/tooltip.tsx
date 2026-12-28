@@ -123,16 +123,6 @@ export function Tooltip({
 		};
 	}, [id]);
 
-	useEffect(() => {
-		if (!open) return;
-
-		const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
-
-		document.addEventListener("keydown", onKey);
-
-		return () => document.removeEventListener("keydown", onKey);
-	}, [open, close]);
-
 	return (
 		<span
 			ref={wrap}
