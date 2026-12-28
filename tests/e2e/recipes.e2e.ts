@@ -74,6 +74,9 @@ test("the shop demo takes an order from size to confirmation", async ({ page }) 
 
 	const medium = page.getByRole("button", { name: "M", exact: true });
 
+	// The panel reveals on scroll and settles upward: a click before that lands below its button.
+	await medium.scrollIntoViewIfNeeded();
+	await expect(page.locator("[data-reveal]").filter({ has: medium })).toHaveCSS("opacity", "1");
 	await medium.click();
 	await expect(medium).toHaveAttribute("aria-pressed", "true");
 	await add.click();
