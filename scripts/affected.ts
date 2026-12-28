@@ -30,6 +30,12 @@ export function affectedPages(
 	const ids = new Set<string>();
 
 	for (const path of changed) {
+		// Recipe pages and demos share nothing with component pages.
+		if (path.startsWith("src/app/recipes/")) {
+			ids.add("recipes");
+			continue;
+		}
+
 		if (GLOBAL.some((pattern) => pattern.test(path))) return "all";
 		if (!/^src\/(components|lib)\//.test(path)) continue;
 

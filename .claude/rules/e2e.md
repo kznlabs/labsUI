@@ -10,7 +10,10 @@ paths:
 
 - `tests/e2e/`, Playwright + axe: `bun run e2e:build`, then
   `bun run e2e [--project chromium-1280]`. `E2E_PAGES=dialog,select` limits
-  pages, `bun run e2e:affected` lists those a diff reaches.
+  pages (`recipes` is the recipe pages and demos), `bun run e2e:affected` lists
+  those a diff reaches.
+- While iterating, run only the specs and pages that cover the change, on the
+  engines it can differ in; the daily run covers the rest.
 - Specs end in `.e2e.ts` (not `bun test`). No fixed waits: locators or
   `expect.poll`.
 - Every page gets generic checks (`checks.ts`): controls a click can't reach,

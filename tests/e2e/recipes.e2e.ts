@@ -2,10 +2,10 @@ import type { Page } from "@playwright/test";
 import { demoPath, recipePath } from "../../src/site/config";
 import { recipes } from "../../src/site/recipes";
 import { axe, clickable, hairlineScroll, hiddenTabStops } from "./checks";
-import { expect, full, open, test } from "./fixtures";
+import { expect, open, selected, test } from "./fixtures";
 
-// Recipes and their demos are site pages, not registry entries: only a full run covers them.
-test.skip(!full, "recipes run with every page");
+// Recipes and their demos are site pages, not registry entries: E2E_PAGES takes them as "recipes".
+test.skip(!selected("recipes"), "recipes not selected");
 
 async function sweep(page: Page, path: string) {
 	await open(page, path);
@@ -72,11 +72,15 @@ test("the shop demo takes an order from size to confirmation", async ({ page }) 
 	await add.click();
 	await expect(page.getByText("Choose a size first.")).toBeVisible();
 
-	await page.getByRole("button", { name: "M", exact: true }).click();
+	const medium = page.getByRole("button", { name: "M", exact: true });
+
+	await medium.click();
+	await expect(medium).toHaveAttribute("aria-pressed", "true");
 	await add.click();
 
 	const bag = page.getByRole("dialog", { name: /Your bag/ });
 
+	await expect(bag).toBeVisible();
 	await expect(bag.getByText("Oat cable knit")).toBeVisible();
 	await bag.getByRole("link", { name: "Checkout" }).click();
 	await expect(page).toHaveURL(/\/checkout\/?$/);

@@ -36,6 +36,10 @@ describe("affectedPages", () => {
 		expect(run("src/lib/utils.ts")).toEqual(["button", "dialog", "forms", "pricing"]);
 	});
 
+	test("recipe pages only reach the recipes spec", () => {
+		expect(run("src/app/recipes/shop/demo/page.tsx")).toEqual(["recipes"]);
+	});
+
 	test("site, styles, config and the suite itself change everything", () => {
 		for (const path of [
 			"src/site/catalog.tsx",

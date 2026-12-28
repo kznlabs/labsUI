@@ -168,9 +168,11 @@ test.describe("message composer", () => {
 				);
 				if (text) clipboardData.setData("text/plain", "words");
 
-				element.dispatchEvent(
-					new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
-				);
+				const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+
+				// Firefox ignores clipboardData passed to the constructor.
+				Object.defineProperty(event, "clipboardData", { value: clipboardData });
+				element.dispatchEvent(event);
 			}, withText);
 
 		await paste(true);
